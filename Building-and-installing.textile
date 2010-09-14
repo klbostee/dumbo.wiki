@@ -1,4 +1,4 @@
-.h1 Quick Install
+h2. Quick Install
 
 <pre>
 wget http://github.com/klbostee/dumbo/tarball/release-0.16
