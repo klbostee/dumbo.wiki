@@ -69,12 +69,13 @@ $ dumbo start ipcount.py -hadoop /usr/local/hadoop \
 </pre>
 When the excludes file is very big, it would probably be better to use the <i>-cacheFile</i> option instead, but for small enough files <i>-file</i> is more convenient. You can find more info about <i>-cacheFile</i> (and several other useful options) in [[Running programs]].
 
-As you probably expected already, reducers and combiners can be classes as well. There is no example that illustrates this in this tutorial, though, since the mechanism is completely analogous (and people tend to dislike reading lengthy tutorials).
+As you probably expected already, reducers and combiners can be classes as well. There is no example that illustrates this in this tutorial though, since the mechanism is completely analogous (and people tend to dislike reading lengthy tutorials).
 
 h2. Jobs and runners
 
+Now, suppose that you want to find out for which IPs the daily counts are most often higher than a given number. The following program can be used to generate this information:
 <pre>
-class Mapper:
+class DailyMapper:
     def __init__(self):
         file = open("excludes.txt","r")
         self.excludes = set(line.strip() for line in file)
@@ -84,7 +85,7 @@ class Mapper:
         ip,date = parts[0],parts[3][1:].split(":")[0]
         yield (ip,date),1
 
-def IPMapper:
+def FilterMapper:
     def __init__(self):
         import os
         self.mincount = int(os.environ["mincount"])
@@ -98,35 +99,38 @@ def reducer(key,values):
 if __name__ == "__main__":
     import dumbo
     job = dumbo.Job()
-    dumbo.additer(Mapper,reducer,combiner=reducer)
-    dumbo.additer(ipmapper,reducer,combiner=reducer)
+    dumbo.additer(DailyMapper,reducer,combiner=reducer)
+    dumbo.additer(FilterMapper,reducer,combiner=reducer)
     job.run()
 </pre>
-
+Running this program can be done as follows:
 <pre>
 $ dumbo start ipcount.py -hadoop /usr/local/hadoop \
 -input weblogs/2008/12/* -output ipcounts -inputformat text -file excludes.txt \
 -cmdenv mincount=100
 </pre>
+This example program illustrates how parameters can be be passed to Dumbo programs by means of the <i>-cmdenv</i> option, but even more interesting is that it consists of two MapReduce iterations. As shown by this program, a <i>Job</i> object can be used to register multiple iterations.
 
-<pre>
-if __name__ == "__main__":
-    import dumbo
-    job = dumbo.Job()
-    job.additer(Mapper,reducer,combiner=reducer)
-    job.additer(ipmapper,reducer,combiner=reducer)
-    job.run()
-</pre>
-
+Note that you can also write
 <pre>
 def runner(job):
-    job.additer(Mapper,reducer,combiner=reducer)
-    job.additer(ipmapper,reducer,combiner=reducer)
+    job.additer(DailyMapper,reducer,combiner=reducer)
+    job.additer(FilterMapper,reducer,combiner=reducer)
 
 if __name__ == "__main__":
     import dumbo
     dumbo.main(runner)
 </pre>
+instead of
+<pre>
+if __name__ == "__main__":
+    import dumbo
+    job = dumbo.Job()
+    job.additer(DailyMapper,reducer,combiner=reducer)
+    job.additer(FilterMapper,reducer,combiner=reducer)
+    job.run()
+</pre>
+On its own this might not make much of a difference, but using a runner does have an important advantage, namely, that you can also use a starter then.
 
 h2. Programs and starters
 
