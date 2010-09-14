@@ -20,7 +20,7 @@ Options (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/doc
 * -libjar &lt;path to jar&gt; <i>(this jar gets put in the class path)</i>
 * -libegg &lt;path to egg&gt; <i>(this egg gets put in the Python path)</i>
 * -file &lt;local file&gt; <i>(this file will be put in the dir where the python program gets executed)</i>
-* -cacheFile hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to file&gt;#&lt;link name&gt; <i>(a link &lt;link name&gt; to the given file will be in the dir)</i>
+* -cacheFile hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to file&gt;#&lt;link name&gt; <i>(a link "&lt;link name&gt;" to the given file will be in the dir)</i>
 * -cacheArchive hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to jar&gt;#&lt;link name&gt; <i>(link points to dir that contains files from given jar)</i>
 * -jobconf &lt;property name&gt;=&lt;value&gt;
 * -inputformat &lt;name of InputFormat class, or an abbreviation)&gt; <i>("textascode" and "sequencefileascode" are useful abbreviations)</i>
