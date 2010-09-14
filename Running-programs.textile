@@ -22,4 +22,4 @@ Options (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/doc
 * -cacheArchive hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to jar&gt;#&lt;link name&gt; <i>(link points to dir that contains files from given jar)</i>
 * -priority &lt;priority value&gt;
 * -jobconf &lt;property name&gt;=&lt;value&gt;
-* -inputformat &lt;name of InputFormat class, or one of the defined abbreviations)&gt; <i>("textascode" and "sequencefileascode" are useful abbreviations)</i>
+* -inputformat &lt;name of InputFormat class, or an abbreviation)&gt; <i>("textascode" and "sequencefileascode" are useful abbreviations)</i>
