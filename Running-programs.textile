@@ -5,7 +5,7 @@ python program.py map < input.txt | LC_ALL=C sort | python program.py red > outp
 
 Distributed run on Hadoop:
 <pre>
-python -m dumbo program.py <options>
+python program.py <options>
 </pre>
 Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming wiki):
 
