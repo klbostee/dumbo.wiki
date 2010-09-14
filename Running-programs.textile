@@ -1,4 +1,4 @@
-Local run (of a program that consists of a single iteration):
+Local run (of a program that consists of a single iteration^1^):
 <pre>
 python program.py map < input.txt | LC_ALL=C sort | python program.py red > output.txt 
 </pre>
@@ -20,3 +20,7 @@ Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.
 * -cacheArchive hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to jar&gt;#&lt;link name&gt; <i>(optional, link points to dir that contains files from given jar)</i>
 * -jobconf &lt;property name&gt;=&lt;value&gt; <i>(optional)</i>
 * -inputformat SequenceFileAsTextInputFormat <i>(optional, "TextInputFormat" by default)</i>
+
+.h3 Footnotes
+
+^1^ The &lt;n&gt;th iteration of a Dumbo program can be run locally as follows:
