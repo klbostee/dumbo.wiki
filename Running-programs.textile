@@ -1,6 +1,6 @@
 Local run:
 <pre>
-python program.py -input input.txt -output output.txt 
+python program.py -input input.txt -output output.txt -inputformat text
 python -m dumbo cat output.txt | more
 </pre>
 
