@@ -23,4 +23,4 @@ Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.
 
 h3. Footnotes
 
-.^1 The &lt;n&gt;th iteration of a Dumbo program can be run locally as follows:
+[1] The &lt;n&gt;th iteration of a Dumbo program can be run locally as follows:
