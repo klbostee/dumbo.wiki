@@ -1,15 +1,33 @@
-We you completed both the mandatory and optional installation steps described in [[Building and installing]], you can run a Dumbo program <i>program.py</i> locally as follows:
+h2. Locally on UNIX
+
+<p>
+If you completed both the mandatory and optional installation steps described in [[Building and installing]], you can run a Dumbo program <i>program.py</i> locally as follows:
 <pre>
 $ dumbo start program.py -input input.txt -output output.txt
 $ dumbo cat output.txt | more
 </pre>
-To run this program on Hadoop, you basically just have to add the <i>-hadoop</i> option:
+</p>
+Other useful options for local runs are:
+</p>
+
+* -inputformat &lt;name of inputformat&gt; <i>("text" by default)</i>
+* -input &lt;additional input path&gt;
+* -python &lt;python command to use&gt; <i>("python" by default)</i>
+* -libegg &lt;path to egg&gt; <i>(this egg gets put in the Python path)</i>
+* -cmdenv  &lt;env var name&gt;=&lt;value&gt;
+* -pv yes <i>(use "pv" to display progress info)</i>
+
+h2. Distributed on Hadoop 
+
+<p>
+To run a program on Hadoop, you basically just have to add the <i>-hadoop</i> option:
 <pre>
 dumbo start program.py -hadoop <path to local hadoop> \
 -input <DFS input path> -output <DFS output path>
 dumbo cat <DFS output path> -hadoop <path to local hadoop> | more
 </pre>
 Other useful options are (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
+</p>
 
 * -inputformat &lt;name of inputformat (class)&gt; <i>("auto" by default)</i>
 * -input &lt;additional DFS input path&gt;
@@ -17,7 +35,7 @@ Other useful options are (see also the  Hadoop streaming "page":http://hadoop.ap
 * -name &lt;job name&gt; <i>("program.py" by default)</i>
 * -numMapTasks &lt;number&gt;
 * -numReduceTasks &lt;number&gt; <i>(no sorting or reducing will take place if this is 0)</i>
-* -priority &lt;priority value&gt;
+* -priority &lt;priority value&gt; <i>("NORMAL" by default)</i>
 * -libjar &lt;path to jar&gt; <i>(this jar gets put in the class path)</i>
 * -libegg &lt;path to egg&gt; <i>(this egg gets put in the Python path)</i>
 * -file &lt;local file&gt; <i>(this file will be put in the dir where the python program gets executed)</i>
