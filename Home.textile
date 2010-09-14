@@ -35,7 +35,21 @@ Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.
 
 h1. Example programs
 
-They don't illustrate all of Dumbo's nifty features, but you should be able to get the basics from these examples (read dumbo.py to get familiar with the rest!);
+They don't illustrate all of Dumbo's nifty features, but you should be able to get the basics from these examples (read dumbo.py to get familiar with the rest!):
+
+h3. simplewordcount.py
+
+<pre>
+def mapper(key,value):
+    for word in value.split(): yield word,1
+
+def reducer(key,values):
+    yield key,sum(values)
+
+if __name__ == "__main__":
+    import dumbo
+    dumbo.run(mapper,reducer)
+</pre>
 
 h3. wordcount.py
 
