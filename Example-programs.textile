@@ -14,11 +14,10 @@ if __name__ == "__main__":
     dumbo.run(mapper,reducer)
 </pre>
 
+
 h3. wordcount.py
 
 <pre>
-excludes = None
-
 def loadexcludes():
     global excludes
     file = open("excludes.txt","r")
