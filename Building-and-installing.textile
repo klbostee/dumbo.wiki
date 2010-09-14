@@ -18,6 +18,9 @@ h3. Installing Dumbo
 On the machine from which you want to run your Dumbo programs, do:
 <pre><code>$ wget http://peak.telecommunity.com/dist/ez_setup.py
 $ python ez_setup.py dumbo
+</code></pre>Alternatively, you can also install Dumbo in a "virtual Python environment":http://dumbotics.com/2009/05/24/virtual-pythonenvironments/:
+<pre><code>$ virtualenv env
+$ env/bin/easy_install dumbo
 </code></pre>
 </p>
 
