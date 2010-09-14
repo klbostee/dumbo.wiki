@@ -8,6 +8,7 @@ h1. Documentation
 * [[Building and installing]]
 * [[Example programs]]
 * [[Running programs]]
+* [[Configuration files]]
 * [[Mailing lists]]
 
 h1. Development
