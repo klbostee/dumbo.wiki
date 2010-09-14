@@ -7,7 +7,7 @@ Distributed run on Hadoop (of any Dumbo program):
 <pre>
 python program.py <options>
 </pre>
-Options (see alsothe  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
+Options (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
 
 * -hadoop &lt;path to local hadoop&gt;  <i>(required)</i>
 * -input &lt;path to input on DFS&gt; <i>(required)</i>
