@@ -3,7 +3,7 @@ This short tutorial quickly guides you through the most important aspects of Dum
 h2. Prerequisites
 
 <p>
-In the remainder of this tutorial, it is assumed that you successfully completed both the mandatory and optional installation steps described in [[Building and installing]]. This tutorial also requires you to already be (a bit) familiar with "MapReduce":http://en.wikipedia.org/wiki/MapReduce, since the goal is to explain Dumbo, not MapReduce. 
+In the remainder of this tutorial, it is assumed that you successfully completed all installation steps described in [[Building and installing]]. This tutorial also requires you to already be (a bit) familiar with "MapReduce":http://en.wikipedia.org/wiki/MapReduce, since the goal is to explain Dumbo, not MapReduce. 
 </p>
 
 h2. Simple example: Counting IPs
