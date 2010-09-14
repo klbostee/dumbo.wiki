@@ -1,7 +1,7 @@
 h2. Python Module
 
 <pre>
-wget http://github.com/klbostee/dumbo/tarball/release-0.16
+wget http://github.com/klbostee/dumbo/tarball/release-0.17.1
 tar zxvf klbostee-dumbo*
 cd klbostee-dumbo*
 sudo ant -f build-pymod.xml install_pymod
