@@ -172,10 +172,26 @@ $ dumbo start dailycount.py -hadoop /usr/local/hadoop -input weblogs/2008/12/* \
 </pre>
 </p>
 
-h2. In- and outputformats
+h2. Inputformats
 
 <p>
-So far we have always taken text files as input, but Dumbo can also deal with other file formats. TODO
+So far we have always taken text files as input, but Dumbo can deal with other file formats too. The <i>-inputformat</i> option allows you to specify the format of the input files. Possible values are:
+
+* <i>text</i>: text files
+* <i>sequencefile</i>: "sequence files":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/io/SequenceFile.html
+* <i>auto</i>: decide between <i>text</i> and <i>sequencefile</i> based on the file header (this is the default value)
+
+Since <i>auto</i> is the default value, it usually is not necessary to use the <i>-inputformat</i> option, but it is more safe to do so anyway because <i>auto</i> could be mislead when the first bytes of a text file happen to correspond to the sequence file header (which is very unlikely but possible nevertheless). 
+
+In case of text files, each input value is a string that corresponds to one line of the file and the keys are the offsets of the lines in the files (as Python integers). For sequence files, however, the type of the values can differ from file to file. Most common "writables":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/io/Writable.html are converted to suitable Python types, and the remaining writables are converted to a string by means of their <i>toString()</i> method. "Hadoop records":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/io/Writable.html are converted to tuples consisting of the values of their attributes.
+
+Another possible value for the <i>-inputformat</i> option is <i>code</i>. This value was added for dealing with the files outputted by Dumbo, but since the output files on Hadoop really are sequence files containing CodeWritable objects, <i>sequencefile</i> and hence also <i>auto</i> work for these files as well. For local runs, however, it is necessary to use the option <i>-inputformat code</i> when you want to take output files as input, since Dumbo programs that run locally cannot deal with sequence files (and therefore their output is stored in special text files instead of sequence files).
+</p>
+
+h2. Eggs and jars
+
+<p>
+TODO
 </p>
 
 h2. Configuration files
