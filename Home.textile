@@ -1,8 +1,6 @@
-h1. Dumbo
-
 Dumbo is a Python module that allows you to easily write and run Hadoop streaming programs (it's named after Disney's flying circus elephant, since the logo for Hadoop is an elephant and Python was named after the BBC series "Monty Python's Flying Circus").
 
-h2. Installation
+h1. Installation
 
 <pre><code>cg-clone http://github.com/klbostee/dumbo.git
 cd dumbo
