@@ -13,6 +13,5 @@ sudo ant install_pymod
 
 h1. Documentation
 
-* [[Building and installing]]
 * [[Example programs]]
 * [[Running programs]]
