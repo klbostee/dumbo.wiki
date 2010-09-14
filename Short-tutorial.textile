@@ -172,7 +172,7 @@ $ dumbo start dailycount.py -hadoop /usr/local/hadoop -input weblogs/2008/12/* \
 </pre>
 </p>
 
-h2. Inputformats
+h2. Input formats
 
 <p>
 So far we have always taken text files as input, but Dumbo can deal with other file formats too. The <i>-inputformat</i> option allows you to specify the format of the input files. Possible values are:
