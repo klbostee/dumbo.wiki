@@ -1,6 +1,6 @@
 Dumbo is a Python module that allows you to easily write and run Hadoop streaming programs (it's named after Disney's flying circus elephant, since the "logo of Hadoop":http://hadoop.apache.org/core/images/hadoop-logo.jpg is an elephant and Python was named after the BBC series "Monty Python's Flying Circus").
 
-<iframe src='http://docs.google.com/EmbedSlideshow?docid=d4zx22j_7d3njzjjh' frameborder='0' width='410' height='342'></iframe>
+p=. <iframe src='http://docs.google.com/EmbedSlideshow?docid=d4zx22j_7d3njzjjh' frameborder='0' width='410' height='342'></iframe>
 
 h1. Installation
 
