@@ -14,7 +14,6 @@ if __name__ == "__main__":
     dumbo.run(mapper,reducer)
 </pre>
 
-
 h3. wordcount.py
 
 <pre>
