@@ -1,17 +1,16 @@
-We you completed both the mandatory and optional installation steps described in [[Building and installing]], you can run a Dumbo program <i>program.py</i> locally (on a text file) as follows:
+We you completed both the mandatory and optional installation steps described in [[Building and installing]], you can run a Dumbo program <i>program.py</i> locally as follows:
 <pre>
-$ dumbo start program.py -input input.txt -output output.txt -inputformat text
+$ dumbo start program.py -input input.txt -output output.txt
 $ dumbo cat output.txt | more
 </pre>
 To run this program on Hadoop, you basically just have to add the <i>-hadoop</i> option:
 <pre>
-dumbo start program.py -hadoop <path to local hadoop> \
--input <DFS input path> -output <DFS output path> -inputformat text
+dumbo start program.py -hadoop <path to local hadoop> -input <DFS input path> -output <DFS output path>
 dumbo cat <DFS output path> -hadoop <path to local hadoop> | more
 </pre>
-You can also use the values "sequencefile" and "auto" for <i>-inputformat</i>. The default value for this option is "sequencefile". Other useful options are (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
+Other useful options are (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
 
-* -inputformat &lt;name of an InputFormat class&gt; <i>("sequencefile" by default)</i>
+* -inputformat &lt;name of an InputFormat class&gt; <i>("auto" by default)</i>
 * -input &lt;additional DFS input path&gt;
 * -python &lt;python command to use on nodes&gt; <i>("python" by default)</i>
 * -name &lt;job name&gt; <i>("program.py" by default)</i>
