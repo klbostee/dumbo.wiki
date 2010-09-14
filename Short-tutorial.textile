@@ -1,0 +1,122 @@
+This short tutorial quickly guides you through the most important aspects of Dumbo. 
+
+h2. Prerequisites
+
+In the remainder of this tutorial, it is assumed that you successfully completed both the mandatory and optional installation steps described in [[Building and installing]].
+
+h2. Simple example: Counting IPs
+
+<pre>
+def mapper(key,value):
+    yield value.split(" ")[0],1
+
+def reducer(key,values):
+    yield sum(values),key
+
+if __name__ == "__main__":
+    import dumbo
+    dumbo.run(mapper,reducer,combiner=reducer)
+</pre>
+
+<pre>
+$ dumbo start ipcount.py -input access.log -output ipcounts -inputformat text
+$ dumbo cat ipcounts | sort -nr | head -n 5 
+</pre>
+
+<pre>
+$ dumbo start ipcount.py -hadoop /usr/local/hadoop \
+-input weblogs/2008/12/* -output ipcounts -inputformat text
+$ dumbo cat ipcounts -hadoop /usr/local/hadoop | sort -nr | head -n 5 
+</pre>
+
+h2. Mapper and reducer classes
+
+<pre>
+class Mapper:
+    def __init__(self):
+        file = open("excludes.txt","r")
+        self.excludes = set(line.strip() for line in file)
+        file.close()
+    def mapper(key,value):
+        ip = yield value.split(" ")[0]
+        if not ip in excludes: yield ip,1
+
+def reducer(key,values):
+    yield sum(values),key
+
+if __name__ == "__main__":
+    import dumbo
+    dumbo.run(Mapper,reducer,combiner=reducer)
+</pre>
+
+h2. Jobs and runners
+
+<pre>
+class Mapper:
+    def __init__(self):
+        file = open("excludes.txt","r")
+        self.excludes = set(line.strip() for line in file)
+        file.close()
+    def mapper(key,value):
+        parts = value.split(" ")
+        ip,date = parts[0],parts[3][1:].split(":")[0]
+        yield (ip,date),1
+
+def ipmapper((key,value):
+    ip,date = key
+    if value > 100: yield ip,1
+
+def reducer(key,values):
+    yield sum(values),key
+
+if __name__ == "__main__":
+    import dumbo
+    job = dumbo.Job()
+    dumbo.additer(Mapper,reducer,combiner=reducer)
+    dumbo.additer(ipmapper,reducer,combiner=reducer)
+    job.run()
+</pre>
+
+<pre>
+if __name__ == "__main__":
+    import dumbo
+    job = dumbo.Job()
+    job.additer(Mapper,reducer,combiner=reducer)
+    job.additer(ipmapper,reducer,combiner=reducer)
+    job.run()
+</pre>
+
+<pre>
+def runner(job):
+    job.additer(Mapper,reducer,combiner=reducer)
+    job.additer(ipmapper,reducer,combiner=reducer)
+
+if __name__ == "__main__":
+    import dumbo
+    dumbo.main(runner)
+</pre>
+
+h2. Programs and starters
+
+<pre>
+def starter(program):
+    year = prog.delopt("year")
+    if not year: return "'year' not specified"
+    month = prog.delopt("month")
+    if not month: return "'month' not specified"
+    if len(month) == 1: month = "0" + month
+    prog.addopt("input","weblogs/%s/%s/*" % (year,month))
+    prog.addopt("inputformat","text")
+
+if __name__ == "__main__":
+    import dumbo
+    dumbo.main(runner,starter)
+</pre>
+
+<pre>
+$ dumbo start ipcount.py -hadoop /usr/local/hadoop -year 2008 -month 12 -output ipcounts
+</pre>
+
+h2. Inputformats
+
+h2. Configuration files
