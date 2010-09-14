@@ -141,6 +141,7 @@ if __name__ == "__main__":
 On its own this might not make much of a difference, but using a runner does have an important advantage, namely, that you can also use a starter then.
 </p>
 
+<a name="programs_and_starters">
 h2. Programs and starters
 
 <p>
