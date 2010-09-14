@@ -4,5 +4,6 @@ p=. <iframe src='http://docs.google.com/EmbedSlideshow?docid=d4zx22j_7d3njzjjh' 
 
 h1. Documentation
 
+* [[Building and installing]]
 * [[Example programs]]
 * [[Running programs]]
