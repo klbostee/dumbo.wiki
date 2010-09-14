@@ -1,9 +1,9 @@
-Local run:
+Local run (of a program that consists of a single iteration):
 <pre>
 python program.py map < input.txt | LC_ALL=C sort | python program.py red > output.txt 
 </pre>
 
-Distributed run on Hadoop:
+Distributed run on Hadoop (of any Dumbo program):
 <pre>
 python program.py <options>
 </pre>
