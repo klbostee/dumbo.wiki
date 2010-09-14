@@ -7,7 +7,6 @@ This short tutorial quickly guides you through the most important aspects of Dum
 # "Programs and starters":#programs_and_starters
 # "Input formats":#input_formats
 # "Eggs and jars":#eggs_and_jars
-# "Configuration files":#configuration_files
 
 <a name=prerequisites></a>
 
