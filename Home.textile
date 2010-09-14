@@ -2,13 +2,15 @@ Dumbo is a Python module that allows you to easily write and run Hadoop streamin
 
 h1. Installation
 
+Without git:
 <pre>
 wget http://github.com/klbostee/dumbo/tarball/master
 tar zxvf klbostee-dumbo*
 cd klbostee-dumbo*
 sudo python setup.py install
 </pre>
-or
+
+With git:
 <pre>
 git clone git://github.com/klbostee/dumbo.git
 cd dumbo
