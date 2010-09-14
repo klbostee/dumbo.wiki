@@ -5,7 +5,8 @@ python program.py -input input.txt -output output.txt
 
 Distributed run on Hadoop:
 <pre>
-python program.py -hadoop <path to hadoop> -input <DFS input path> -output <DFS output path> [<options>]
+python program.py -hadoop <path to local hadoop> \
+-input <DFS input path> -output <DFS output path> [<options>]
 </pre>
 Options (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
 
