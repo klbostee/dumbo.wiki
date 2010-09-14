@@ -11,7 +11,7 @@ h2. Simple example: Counting IPs
 <p>
 Suppose that you want to generate a top five of the IPs that occur most frequently in a given "Apache access log file":http://httpd.apache.org/docs/1.3/logs.html#common <i>access.log</i>. In UNIX, this can be done as follows: 
 <pre>
-cut -d ' ' -f 1 access.log | sort | uniq -c | sort -nr | head -n 5
+$ cut -d ' ' -f 1 access.log | sort | uniq -c | sort -nr | head -n 5
 </pre>
 The following Dumbo program <i>ipcount.py</i> provides an alternatives solution:
 <pre>
