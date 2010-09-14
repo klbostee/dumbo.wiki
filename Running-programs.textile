@@ -1,5 +1,5 @@
 <p>
-The <i>dumbo</i> command mentioned below is the one installed by the optional installation step described in [[Building and installing]]. If you only installed Dumbo as part of Hadoop, then you cannot run programs locally, and then you have to omit the <i>-hadoop</i> option when you execute <i>contrib/dumbo/bin/dumbo</i> to start a distributed run of a program.
+The <i>dumbo</i> command mentioned below is the one installed by the optional installation step described in [[Building and installing]]. If you only installed Dumbo as part of Hadoop, then (1) you cannot run programs locally, and (2) you have to omit the <i>-hadoop</i> option when you execute <i>contrib/dumbo/bin/dumbo</i> to start a distributed run of a program.
 </p>
 
 h2. Locally on UNIX
