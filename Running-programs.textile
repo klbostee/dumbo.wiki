@@ -25,6 +25,7 @@ Other useful options for local runs are:
 * -pv yes <i>(use "pv" to display progress info)</i>
 * -addpath yes <i>(replace each input key by a tuple consisting of the path of the corresponding input file and the original key)</i>
 * -fake yes <i>(fake run, only prints the underlying shell commands but does not actually execute them)</i>
+* -memlimit &lt;number of bytes&gt; <i>(set an upper limit on the amount of memory that can be used)</i>
 
 h2. Distributed on Hadoop 
 
@@ -54,3 +55,4 @@ Other useful options are (see also the  Hadoop streaming "page":http://hadoop.ap
 * -jobconf &lt;property name&gt;=&lt;value&gt;
 * -addpath yes <i>(replace each input key by a tuple consisting of the path of the corresponding input file and the original key)</i>
 * -fake yes <i>(fake run, only prints the underlying shell commands but does not actually execute them)</i>
+* -memlimit &lt;number of bytes&gt; <i>(set an upper limit on the amount of memory that can be used)</i>
