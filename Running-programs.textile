@@ -23,7 +23,7 @@ Options (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/doc
 * -file &lt;local file&gt; <i>(this file will be put in the dir where the python program gets executed)</i>
 * -cacheFile hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to file&gt;#&lt;link name&gt; <i>(a link "&lt;link name&gt;" to the given file will be in the dir)</i>
 * -cacheArchive hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to jar&gt;#&lt;link name&gt; <i>(link points to dir that contains files from given jar)</i>
-* -inputformat &lt;name of an InputFormat class&gt; <i>("TextInputFormat" by default)</i>
+* -inputformat &lt;name of an InputFormat class&gt; <i>("sequencefile" by default)</i>
 * -cmdenv  &lt;env var name&gt;=&lt;value&gt;
 * -jobconf &lt;property name&gt;=&lt;value&gt;
 * -fake yes <i>(fake run, only prints the underlying shell commands but does not actually execute them)</i>
