@@ -20,6 +20,7 @@ Distributed run on Hadoop:
 python -m dumbo program.py <options>
 </pre>
 Options (see also Hadoop streaming [http://hadoop.apache.org/core/docs/r0.15.2/streaming.html page] and [http://wiki.apache.org/hadoop/HadoopStreaming wiki]):
+
 * -hadoop <path to local hadoop> ''(required)''
 * -input <path to input on DFS> ''(required)''
 * -output <path to output on DFS> ''(required)''
@@ -31,4 +32,3 @@ Options (see also Hadoop streaming [http://hadoop.apache.org/core/docs/r0.15.2/s
 * -cacheArchive hdfs://<host>:<fs_port>/<path to jar>#<link name> ''(optional, link points to dir that contains files from given jar)''
 * -jobconf <property name>=<value> ''(optional)''
 * -inputformat SequenceFileAsTextInputFormat ''(optional, "TextInputFormat" by default)''
-Example:
