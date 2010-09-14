@@ -1,0 +1,4 @@
+<ul>
+<li>The "dumbo-user":http://groups.google.com/group/dumbo-user mailing list is for people who use Dumbo.</li>
+<li>The "dumbo-dev":http://groups.google.com/group/dumbo-dev mailing list is for people who would like to contribute to Dumbo.</li>
+</ul>
