@@ -1,4 +1,4 @@
-Local run (of a program that consists of a single iteration^1^ ):
+Local run (of a program that consists of a single iteration^1):
 <pre>
 python program.py map < input.txt | LC_ALL=C sort | python program.py red > output.txt 
 </pre>
