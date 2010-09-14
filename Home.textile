@@ -4,6 +4,7 @@ h1. Installation
 
 <pre>
 wget http://github.com/klbostee/dumbo/tarball/master
+tar zxvf klbostee-dumbo*
 cd klbostee-dumbo*
 sudo python setup.py install
 </pre>
