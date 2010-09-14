@@ -191,7 +191,7 @@ Another possible value for the <i>-inputformat</i> option is <i>code</i>. This v
 h2. Eggs and jars
 
 <p>
-Python modules contained in "eggs":http://peak.telecommunity.com/DevCenter/PythonEggs can be used in Dumbo programs by adding <i>-libegg &lt;path_to_egg&gt;</i> options. Similarly, jars can used by adding <i>-libjar &lt;path_to_jar&gt;</i> options. A common use case for this is when the input consists of sequence files that contain custom Hadoop records. In order to be able to read such input, the classes for the records need to be on the classpath, and adding a <i>-libjar</i> for the jar(s) that contain(s) these classes is a possible way of doing this.
+Python modules contained in "eggs":http://peak.telecommunity.com/DevCenter/PythonEggs can be used in Dumbo programs by adding <i>-libegg &lt;path_to_egg&gt;</i> options. Similarly, jars can used by adding <i>-libjar &lt;path_to_jar&gt;</i> options. A common use case for this is when the input consists of sequence files that contain custom Hadoop records. In order to be able to read such input, the classes for the records need to be put on the classpath, and adding a <i>-libjar</i> for the jar(s) that contain(s) these classes is a possible way of doing this.
 </p>
 
 h2. Configuration files
