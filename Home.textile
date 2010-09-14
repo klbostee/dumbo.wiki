@@ -10,5 +10,5 @@ sudo python setup.py install
 
 h1. Documentation
 
-* [[Running programs]]
 * [[Example programs]]
+* [[Running programs]]
