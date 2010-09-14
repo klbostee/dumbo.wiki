@@ -186,7 +186,7 @@ Since <i>auto</i> is the default value, it usually is not necessary to use the <
 
 In case of text files, each input value is a string that corresponds to one line of the file and the keys are the offsets of the lines in the files (as Python integers). For sequence files, however, the type of the values can differ from file to file. Most common "writables":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/io/Writable.html are converted to suitable Python types, and the remaining writables are converted to a string by means of their <i>toString()</i> method. "Hadoop records":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/io/Writable.html are converted to tuples consisting of the values of their attributes.
 
-Another possible value for the <i>-inputformat</i> option is <i>code</i>. This value was added for dealing with the files outputted by Dumbo, but since the output files on Hadoop really are sequence files containing CodeWritable objects, <i>sequencefile</i> and hence also <i>auto</i> work for these files as well. For local runs, however, it is necessary to use the option <i>-inputformat code</i> when you want to take output files as input, since Dumbo programs that run locally cannot deal with sequence files (and therefore their output is stored in special text files instead of sequence files). To print a file on the HDFS as a code file for local processing, you can use the <i>dumbo cat</i> with the option <i>-ascode yes</i>.
+Another possible value for the <i>-inputformat</i> option is <i>code</i>. This value was added for dealing with the files outputted by Dumbo, but since the output files on Hadoop really are sequence files containing "CodeWritable":http://github.com/klbostee/dumbo/tree/master/src/java/org/apache/hadoop/dumbo/CodeWritable.java objects, <i>sequencefile</i> and hence also <i>auto</i> work for these files as well. For local runs, however, it is necessary to use the option <i>-inputformat code</i> when you want to take output files as input, since Dumbo programs that run locally cannot deal with sequence files (and therefore their output is stored in special text files instead of sequence files). To print a file on the HDFS as a code file for local processing, you can use the <i>dumbo cat</i> with the option <i>-ascode yes</i>.
 </p>
 
 h2. Eggs and jars
@@ -198,16 +198,16 @@ Python modules contained in "eggs":http://peak.telecommunity.com/DevCenter/Pytho
 h2. Configuration files
 
 <p>
-If they exists, Dumbo will read the config files <i>/etc/dumbo.conf</i> and <i>~/.dumborc</i> (the latter overrides the former when certain configuration settings appear in both). These files are INI-files that can contain the following sections:
+If they exists, Dumbo will read the config files <i>/etc/dumbo.conf</i> and <i>~/.dumborc</i> (the latter overrides the former when certain configuration settings appear in both). These files are "INI-files":http://docs.python.org/library/configparser.html that can contain the following sections:
 
-* [common]: default options for all programs
-* [unix]: default options for programs that run locally using UNIX pipes
-* [streaming]: default options for programs that run on Hadoop
-* [cat]: default options for <i>dumbo cat</i>
-* [hadoops]: abbreviations for values of <i>-hadoop</i>
-* [eggs]: abbreviations for values of <i>-libegg</i>
-* [jars]: abbreviations for values of <i>-libjar</i>
-* [inputformats]: abbrevations for values of <i>-inputformat</i>
+* <i>[common]</i>: default options for all programs
+* <i>[unix]</i>: default options for programs that run locally using UNIX pipes
+* <i>[streaming]</i>: default options for programs that run on Hadoop Streaming
+* <i>[cat]</i>: default options for <i>dumbo cat</i>
+* <i>[hadoops]</i>: abbreviations for values of <i>-hadoop</i>
+* <i>[eggs]</i>: abbreviations for values of <i>-libegg</i>
+* <i>[jars]</i>: abbreviations for values of <i>-libjar</i>
+* <i>[inputformats]</i>: abbrevations for values of <i>-inputformat</i>
 
 Here is an example:
 <pre>
