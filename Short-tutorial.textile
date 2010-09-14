@@ -107,8 +107,8 @@ def reducer(key,values):
 if __name__ == "__main__":
     import dumbo
     job = dumbo.Job()
-    dumbo.additer(DailyMapper,reducer,combiner=reducer)
-    dumbo.additer(FilterMapper,reducer,combiner=reducer)
+    job.additer(DailyMapper,reducer,combiner=reducer)
+    job.additer(FilterMapper,reducer,combiner=reducer)
     job.run()
 </pre>
 Running this program can be done as follows:
