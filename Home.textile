@@ -7,6 +7,12 @@ wget http://github.com/klbostee/dumbo/tarball/master
 cd klbostee-dumbo*
 sudo python setup.py install
 </pre>
+or
+<pre>
+git clone git://github.com/klbostee/dumbo.git
+cd dumbo
+sudo python setup.py install
+</pre>
 
 h1. Documentation
 
