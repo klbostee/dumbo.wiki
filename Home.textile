@@ -10,3 +10,9 @@ h1. Documentation
 * [[Building and installing]]
 * [[Example programs]]
 * [[Running programs]]
+
+h1. Development
+
+* "Source":http://github.com/klbostee/dumbo/tree/master
+* "Tickets":http://dumbo.assembla.com/spaces/dumbo/tickets
+* "How to contribute":http://dumbotics.com/2009/03/12/how-to-contribute/
