@@ -213,8 +213,8 @@ Here is an example:
 <pre>
 [common]
 python: python2.5
-libegg_1: parse
-libegg_2: records
+libegg_1: utils
+libegg_2: parse
 
 [streaming]
 libjar_1: core
@@ -233,11 +233,11 @@ core: /usr/local/dumbo/jars/core.jar
 charts: /usr/local/dumbo/jars/charts.jar
 
 [eggs]
+utils: /usr/local/dumbo/eggs/utils-0.2-py2.5.egg
 parse: /usr/local/dumbo/eggs/parse-0.1-py2.5.egg
-records: /usr/local/dumbo/eggs/records-0.1-py2.5.egg
 
 [inputformats]
-customdb: com.mycompany.hadoop.mapred.CustomDbInputFormat
+customfile: com.mycompany.hadoop.mapred.CustomFileInputFormat
 </pre>
 As illustrated by this example, the problem of multiple settings requiring the same key can be avoided by appending <i>_&lt;index&gt;</i> to the keys.
 </p>
