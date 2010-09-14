@@ -1,6 +1,6 @@
 Local run:
 <pre>
-python program.py  -input input.txt -output output.txt 
+python program.py -input input.txt -output output.txt 
 </pre>
 
 Distributed run on Hadoop:
