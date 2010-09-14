@@ -7,6 +7,10 @@ In the remainder of this tutorial, it is assumed that you successfully completed
 h2. Simple example: Counting IPs
 
 <pre>
+cut -d ' ' -f 1 access.log | sort | uniq -c | sort -nr | head -n 5
+</pre>
+
+<pre>
 def mapper(key,value):
     yield value.split(" ")[0],1
 
