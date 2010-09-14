@@ -180,6 +180,7 @@ So far we have always taken text files as input, but Dumbo can deal with other f
 * <i>text</i>: text files
 * <i>sequencefile</i>: "sequence files":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/io/SequenceFile.html
 * <i>auto</i>: decide between <i>text</i> and <i>sequencefile</i> based on the file header (this is the default value)
+* <i>&lt;name_of_java_class&gt;</i>: use a custom "InputFormat":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/mapred/InputFormat.html (this is rarely needed)
 
 Since <i>auto</i> is the default value, it usually is not necessary to use the <i>-inputformat</i> option, but it is more safe to do so anyway because <i>auto</i> could be mislead when the first bytes of a text file happen to correspond to the sequence file header (which is very unlikely but possible nevertheless). 
 
@@ -197,5 +198,46 @@ Python modules contained in "eggs":http://peak.telecommunity.com/DevCenter/Pytho
 h2. Configuration files
 
 <p>
-TODO
+If they exists, Dumbo will read the config files <i>/etc/dumbo.conf</i> and <i>~/.dumborc</i> (the latter overrides the former when certain configuration settings appear in both). These files are INI-files that can contain the following sections:
+
+* [common]: default options for all programs
+* [unix]: default options for programs that run locally using UNIX pipes
+* [streaming]: default options for programs that run on Hadoop
+* [cat]: default options for <i>dumbo cat</i>
+* [hadoops]: abbreviations for values of <i>-hadoop</i>
+* [eggs]: abbreviations for values of <i>-libegg</i>
+* [jars]: abbreviations for values of <i>-libjar</i>
+* [inputformats]: abbrevations for values of <i>-inputformat</i>
+
+Here is an example:
+<pre>
+[common]
+python: python2.5
+libegg_1: parse
+libegg_2: records
+
+[streaming]
+libjar_1: core
+libjar_2: charts
+
+[cat]
+libjar_1: core
+libjar_2: charts
+
+[hadoops]
+herd1: /usr/local/hadoop-herd1
+herd2: /usr/local/hadoop-herd2
+
+[jars]
+core: /usr/local/dumbo/jars/core.jar
+charts: /usr/local/dumbo/jars/charts.jar
+
+[eggs]
+parse: /usr/local/dumbo/eggs/parse-0.1-py2.5.egg
+records: /usr/local/dumbo/eggs/records-0.1-py2.5.egg
+
+[inputformats]
+customdb: com.mycompany.hadoop.mapred.CustomDbInputFormat
+</pre>
+As illustrated by this example, the problem of multiple settings requiring the same key can be avoided by appending <i>_&lt;index&gt;</i> to the keys.
 </p>
