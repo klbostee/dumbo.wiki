@@ -36,12 +36,18 @@ $ dumbo cat ipcounts -hadoop /usr/local/hadoop | sort -nr | head -n 5
 h2. Mapper and reducer classes
 
 <pre>
+127.0.0.1
+72.14.247.99
+209.85.171.99
+</pre>
+
+<pre>
 class Mapper:
     def __init__(self):
         file = open("excludes.txt","r")
         self.excludes = set(line.strip() for line in file)
         file.close()
-    def mapper(key,value):
+    def __call__(self,key,value):
         ip = yield value.split(" ")[0]
         if not ip in excludes: yield ip,1
 
@@ -53,6 +59,11 @@ if __name__ == "__main__":
     dumbo.run(Mapper,reducer,combiner=reducer)
 </pre>
 
+<pre>
+$ dumbo start ipcount.py -hadoop /usr/local/hadoop \
+-input weblogs/2008/12/* -output ipcounts -inputformat text -file excludes.txt
+</pre>
+
 h2. Jobs and runners
 
 <pre>
@@ -61,14 +72,18 @@ class Mapper:
         file = open("excludes.txt","r")
         self.excludes = set(line.strip() for line in file)
         file.close()
-    def mapper(key,value):
+    def __call__(self,key,value):
         parts = value.split(" ")
         ip,date = parts[0],parts[3][1:].split(":")[0]
         yield (ip,date),1
 
-def ipmapper((key,value):
-    ip,date = key
-    if value > 100: yield ip,1
+def IPMapper:
+    def __init__(self):
+        import os
+        self.mincount = int(os.environ["mincount"])
+    def __call__(self,key,value):
+        ip,date = value
+        if key >= self.mincount: yield ip,1
 
 def reducer(key,values):
     yield sum(values),key
@@ -79,6 +94,12 @@ if __name__ == "__main__":
     dumbo.additer(Mapper,reducer,combiner=reducer)
     dumbo.additer(ipmapper,reducer,combiner=reducer)
     job.run()
+</pre>
+
+<pre>
+$ dumbo start ipcount.py -hadoop /usr/local/hadoop \
+-input weblogs/2008/12/* -output ipcounts -inputformat text -file excludes.txt \
+-cmdenv mincount=100
 </pre>
 
 <pre>
