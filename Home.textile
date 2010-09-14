@@ -37,7 +37,7 @@ h1. Example programs
 
 They don't illustrate all of Dumbo's nifty features, but you should be able to get the basics from these examples (read dumbo.py to get familiar with the rest!);
 
-h2. wordcount.py
+h3. wordcount.py
 
 <pre>
 excludes = None
@@ -60,7 +60,7 @@ if __name__ == "__main__":
     dumbo.run(mapper,reducer,combiner=reducer,mapconf=loadexcludes)
 </pre>
 
-h2. oowordcount.py
+h3. oowordcount.py
 
 <pre>
 class Mapper:
@@ -82,7 +82,7 @@ if __name__ == "__main__":
     dumbo.run(mapper.map,reducer,combiner=reducer,mapconf=mapper.conf)
 </pre>
 
-h2. greplogs.py
+h3. greplogs.py
 
 <pre>
 def mapper(key,value):
@@ -93,7 +93,7 @@ if __name__ == "__main__":
     dumbo.run(mapper)
 </pre>
 
-h2. sumnorm.py
+h3. sumnorm.py
 
 <pre>
 def mapper(key,value):
