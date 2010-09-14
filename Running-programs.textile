@@ -1,7 +1,7 @@
 h2. Locally on UNIX
 
 <p>
-If you completed both the mandatory and optional installation steps described in [[Building and installing]], you can run a Dumbo program <i>program.py</i> locally as follows:
+If you completed both the mandatory and optional installation steps described in [[Building and installing]], then you can run a Dumbo program <i>program.py</i> locally as follows:
 <pre>
 $ dumbo start program.py -input input.txt -output output.txt
 $ dumbo cat output.txt | more
@@ -22,9 +22,9 @@ h2. Distributed on Hadoop
 <p>
 To run a program on Hadoop, you basically just have to add the <i>-hadoop</i> option:
 <pre>
-dumbo start program.py -hadoop <path to local hadoop> \
+$ dumbo start program.py -hadoop <path to local hadoop> \
 -input <DFS input path> -output <DFS output path>
-dumbo cat <DFS output path> -hadoop <path to local hadoop> | more
+$ dumbo cat <DFS output path> -hadoop <path to local hadoop> | more
 </pre>
 Other useful options are (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
 </p>
