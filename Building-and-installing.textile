@@ -16,8 +16,8 @@ h3. Installing Dumbo
 
 <pre>
 $ wget http://peak.telecommunity.com/dist/ez_setup.py
-$ python ez_setup.py http://github.com/klbostee/typedbytes/tarball/release-0.3
-$ python ez_setup.py http://github.com/klbostee/dumbo/tarball/release-0.21.0
+$ python ez_setup.py http://github.com/klbostee/typedbytes/tarball/release-0.3.1
+$ python ez_setup.py http://github.com/klbostee/dumbo/tarball/release-0.21.1
 </pre>
 
 h2. Version 0.20
