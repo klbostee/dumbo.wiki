@@ -24,7 +24,7 @@ class Mapper:
         file.close()
     def __call__(self,key,value):
         for word in value.split():
-            if not (word in self.excludes): yield word,1
+            if not word in self.excludes: yield word,1
 
 def reducer(key,values):
     yield key,sum(values)
