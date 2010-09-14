@@ -13,7 +13,6 @@ Options (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/doc
 * -input &lt;additional DFS input path&gt;
 * -python &lt;python command to use on nodes&gt; <i>("python" by default)</i>
 * -name &lt;job name&gt; <i>("program.py" by default)</i>
-* -iteration &lt;n&gt; <i>(to run only the (&lt;n&gt;+1)-th map-reduce iteration)</i>
 * -nummaptasks &lt;number&gt;
 * -numreducetasks &lt;number&gt; <i>(no sorting or reducing will take place if this is 0)</i>
 * -priority &lt;priority value&gt;
