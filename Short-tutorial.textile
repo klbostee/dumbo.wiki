@@ -1,10 +1,23 @@
 This short tutorial quickly guides you through the most important aspects of Dumbo. 
 
+# "Prerequisites":#prerequisites
+# "Simple example: Counting IPs":#simple_example_counting_ips
+# "Mapper and reducer classes":#mapper_and_reducer_classes
+# "Jobs and runners":#jobs_and_runners
+# "Programs and starters":#programs_and_starters
+# "Input formats":#input_formats
+# "Eggs and jars":#eggs_and_jars
+# "Configuration files":#configuration_files
+
+<a name=prerequisites></a>
+
 h2. Prerequisites
 
 <p>
 In the remainder of this tutorial, it is assumed that you successfully completed all installation steps described in [[Building and installing]]. This tutorial also requires you to already be (a bit) familiar with "MapReduce":http://en.wikipedia.org/wiki/MapReduce, since the goal is to explain Dumbo, not MapReduce. 
 </p>
+
+<a name=simple_example_counting_ips></a>
 
 h2. Simple example: Counting IPs
 
@@ -37,6 +50,8 @@ $ dumbo cat ipcounts/part* -hadoop /usr/local/hadoop | sort -k2,2nr | head -n 5
 </pre>
 When your Hadoop cluster is large enough, this will still work if your website gets millions of page views every day, whereas the corresponding UNIX command would probably not be able to get the job done when the log files are that big.
 </p>
+
+<a name=mapper_and_reducer_classes></a>
 
 h2. Mapper and reducer classes
 
@@ -77,6 +92,8 @@ When the excludes file is very big, it would probably be better to use the <i>-c
 <p>
 As you probably expected already, reducers and combiners can be classes as well. There is no example that illustrates this in this tutorial though, since the mechanism is completely analogous (and people tend to dislike reading lengthy tutorials).
 </p>
+
+<a name=jobs_and_runners></a>
 
 h2. Jobs and runners
 
@@ -145,7 +162,6 @@ On its own this might not make much of a difference, but using a runner does hav
 
 h2. Programs and starters
 
-
 <p>
 Starters are similar to runners, but instead of running a job they start a program. Less abstractly, a starter can simplify the start commands quite a lot. For instance, by adding the code
 <pre>
@@ -175,6 +191,8 @@ $ dumbo start dailycount.py -hadoop /usr/local/hadoop -input weblogs/2008/12/* \
 </pre>
 </p>
 
+<a name=input_formats></a>
+
 h2. Input formats
 
 <p>
@@ -192,11 +210,15 @@ In case of text files, each input value is a string that corresponds to one line
 Another possible value for the <i>-inputformat</i> option is <i>code</i>. This value was added for dealing with the files outputted by Dumbo, but since the output files on Hadoop really are sequence files containing "CodeWritable":http://github.com/klbostee/dumbo/tree/master/src/java/org/apache/hadoop/dumbo/CodeWritable.java objects, <i>sequencefile</i> and hence also <i>auto</i> work for these files as well. For local runs, however, it is necessary to use the option <i>-inputformat code</i> when you want to take output files as input, since Dumbo programs that run locally cannot deal with sequence files (and therefore their output is stored in special text files instead of sequence files). To print a file on the HDFS as a code file for local processing, you can use <i>dumbo cat</i> with the option <i>-ascode yes</i>.
 </p>
 
+<a name=eggs_and_jars></a>
+
 h2. Eggs and jars
 
 <p>
 Python modules contained in "eggs":http://peak.telecommunity.com/DevCenter/PythonEggs can be used in Dumbo programs by adding <i>-libegg &lt;path_to_egg&gt;</i> options. Similarly, jars can used by adding <i>-libjar &lt;path_to_jar&gt;</i> options. A common use case for this is when the input consists of sequence files that contain custom Hadoop records. In order to be able to read such input, the classes for the records need to be put on the classpath, and adding a <i>-libjar</i> for the jar(s) that contain(s) these classes is a possible way of doing this.
 </p>
+
+<a name=Configuration files></a>
 
 h2. Configuration files
 
