@@ -57,7 +57,7 @@ class Mapper:
         file.close()
     def __call__(self,key,value):
         ip = yield value.split(" ")[0]
-        if not ip in excludes: yield ip,1
+        if not ip in self.excludes: yield ip,1
 
 def reducer(key,values):
     yield key,sum(values)
@@ -229,6 +229,7 @@ name: %(prog)s-%(output)s
 [hadoops]
 herd1: /usr/local/hadoop-herd1
 herd2: /usr/local/hadoop-herd2
+
 
 [jars]
 core: /usr/local/dumbo/jars/core.jar
