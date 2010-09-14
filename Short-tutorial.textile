@@ -69,7 +69,7 @@ $ dumbo start ipcount.py -hadoop /usr/local/hadoop \
 </pre>
 When the excludes file is very big, it would probably be better to use the <i>-cacheFile</i> option instead, but for small enough files <i>-file</i> is more convenient. You can find more info about <i>cacheFile</i> (and several other useful options) in [[Running programs]].
 
-As you probably expected already, reducers and combiners can also be classes. There is no example that illustrates this in this tutorial, though, since the mechanism is completely analogous and people tend to dislike reading lengthy tutorials.
+As you probably expected already, reducers and combiners can be classes as well. There is no example that illustrates this in this tutorial, though, since the mechanism is completely analogous and people tend to dislike reading lengthy tutorials.
 
 h2. Jobs and runners
 
