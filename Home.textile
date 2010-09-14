@@ -22,13 +22,13 @@ python -m dumbo program.py <options>
 Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming wiki):
 
 * -hadoop &lt;path to local hadoop&gt;  <i>(required)</i>
-* -input &lt;path to input on DFS&gt; </i>(required)</i>
-* -output &lt;path to output on DFS> ''(required)''
-* -python &lt;python command to use on nodes> ''(optional, "python" by default)''
-* -name &lt;job name> ''(optional, "program.py" by default)''
-* -numReduceTasks &lt;number> ''(optional, no sorting or reducing will take place if this is 0)''
-* -file &lt;local file> ''(optional, this file will be put in the dir where the python program gets executed)''
-* -cacheFile hdfs://&lt;host>:&lt;fs_port>/&lt;path to file>#&lt;link name> ''(optional, a link <link name> to the given file will be in the dir)''
-* -cacheArchive hdfs://&lt;host>:&lt;fs_port>/&lt;path to jar>#&lt;link name> ''(optional, link points to dir that contains files from given jar)''
-* -jobconf &lt;property name>=&lt;value> ''(optional)''
-* -inputformat SequenceFileAsTextInputFormat ''(optional, "TextInputFormat" by default)''
+* -input &lt;path to input on DFS&gt; <i>(required)</i>
+* -output &lt;path to output on DFS&gt; ''(required)''
+* -python &lt;python command to use on nodes&gt; ''(optional, "python" by default)''
+* -name &lt;job name&gt; ''(optional, "program.py" by default)''
+* -numReduceTasks &lt;number&gt; ''(optional, no sorting or reducing will take place if this is 0)''
+* -file &lt;local file&gt; ''(optional, this file will be put in the dir where the python program gets executed)''
+* -cacheFile hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to file&gt;#&lt;link name&gt; <i>(optional, a link &lt;link name&gt; to the given file will be in the dir)</i>
+* -cacheArchive hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to jar&gt;#&lt;link name&gt; <i>(optional, link points to dir that contains files from given jar)</i>
+* -jobconf &lt;property name&gt;=&lt;value&gt; <i>(optional)</i>
+* -inputformat SequenceFileAsTextInputFormat <i>(optional, "TextInputFormat" by default)</i>
