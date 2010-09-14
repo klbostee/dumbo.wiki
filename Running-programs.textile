@@ -1,12 +1,14 @@
 Local run:
 <pre>
 python program.py -input input.txt -output output.txt 
+python -m dumbo cat output.txt | more
 </pre>
 
 Distributed run on Hadoop:
 <pre>
 python program.py -hadoop <path to local hadoop> \
 -input <DFS input path> -output <DFS output path> [<options>]
+python -m dumbo cat <DFS output path> -hadoop <path to local hadoop> | more
 </pre>
 Options (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
 
