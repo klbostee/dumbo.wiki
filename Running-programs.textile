@@ -14,6 +14,7 @@ Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.
 * -output &lt;path to output on DFS&gt; <i>(required)</i>
 * -python &lt;python command to use on nodes&gt; <i>(optional, "python" by default)</i>
 * -name &lt;job name&gt; <i>(optional, "program.py" by default)</i>
+* -iteration &lt;n&gt; <i>(optional, run only the (&lt;n&gt;+1)-th iteration)</i>
 * -numReduceTasks &lt;number&gt; <i>(optional, no sorting or reducing will take place if this is 0)</i>
 * -file &lt;local file&gt; <i>(optional, this file will be put in the dir where the python program gets executed)</i>
 * -cacheFile hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to file&gt;#&lt;link name&gt; <i>(optional, a link &lt;link name&gt; to the given file will be in the dir)</i>
