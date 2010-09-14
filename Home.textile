@@ -21,14 +21,14 @@ python -m dumbo program.py <options>
 </pre>
 Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming wiki):
 
-* -hadoop &lt;path to local hadoop> ''(required)''
-* -input <path to input on DFS> ''(required)''
-* -output <path to output on DFS> ''(required)''
-* -python <python command to use on nodes> ''(optional, "python" by default)''
-* -name <job name> ''(optional, "program.py" by default)''
-* -numReduceTasks <number> ''(optional, no sorting or reducing will take place if this is 0)''
-* -file <local file> ''(optional, this file will be put in the dir where the python program gets executed)''
-* -cacheFile hdfs://<host>:<fs_port>/<path to file>#<link name> ''(optional, a link <link name> to the given file will be in the dir)''
-* -cacheArchive hdfs://<host>:<fs_port>/<path to jar>#<link name> ''(optional, link points to dir that contains files from given jar)''
-* -jobconf <property name>=<value> ''(optional)''
+* -hadoop &lt;path to local hadoop&gt; __(required)__
+* -input &lt;path to input on DFS> __(required)__
+* -output &lt;path to output on DFS> ''(required)''
+* -python &lt;python command to use on nodes> ''(optional, "python" by default)''
+* -name &lt;job name> ''(optional, "program.py" by default)''
+* -numReduceTasks &lt;number> ''(optional, no sorting or reducing will take place if this is 0)''
+* -file &lt;local file> ''(optional, this file will be put in the dir where the python program gets executed)''
+* -cacheFile hdfs://&lt;host>:&lt;fs_port>/&lt;path to file>#&lt;link name> ''(optional, a link <link name> to the given file will be in the dir)''
+* -cacheArchive hdfs://&lt;host>:&lt;fs_port>/&lt;path to jar>#&lt;link name> ''(optional, link points to dir that contains files from given jar)''
+* -jobconf &lt;property name>=&lt;value> ''(optional)''
 * -inputformat SequenceFileAsTextInputFormat ''(optional, "TextInputFormat" by default)''
