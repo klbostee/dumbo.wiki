@@ -1,4 +1,4 @@
-They don't illustrate all of Dumbo's nifty features, but you should be able to get the basics from these examples (read dumbo.py to get familiar with the rest!). Some of these examples can also be found "here":http://github.com/klbostee/dumbo/tree/master/examples with additional info in the form of docstrings.
+They don't illustrate all of Dumbo's nifty features, but you should be able to get the basics from these examples (read "dumbo.py":http://github.com/klbostee/dumbo/tree/master/src/python/dumbo.py to get familiar with the rest!). Some of these examples can also be found "here":http://github.com/klbostee/dumbo/tree/master/examples with additional info in the form of docstrings.
 
 h3. simplewordcount.py
 
