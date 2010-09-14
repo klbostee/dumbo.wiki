@@ -5,6 +5,7 @@ p=. <iframe src='http://docs.google.com/EmbedSlideshow?docid=d4zx22j_7d3njzjjh' 
 
 h1. Documentation
 
+* "Blog":http://dumbotics.wordpress.com/
 * [[Short tutorial]]
 * [[Building and installing]]
 * [[Example programs]]
