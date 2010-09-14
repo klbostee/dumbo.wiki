@@ -1,4 +1,28 @@
-h2. As part of Hadoop <i>(mandatory)</i>
+h2. Version 0.21
+
+h3. Patching Hadoop
+
+<p>
+Just download the patches for "HADOOP-1722":https://issues.apache.org/jira/browse/HADOOP-1722 and "HADOOP-5450":https://issues.apache.org/jira/browse/HADOOP-5450 and rebuild Hadoop after applying these patches (the order in which you apply the patches is important!):
+<pre>
+$ cd /path/to/hadoop
+$ patch -p0 < /path/to/HADOOP-1722.patch
+$ patch -p0 < /path/to/HADOOP-5450.patch
+$ ant package
+</pre>
+</p>
+
+h3. Installing Dumbo
+
+<pre>
+$ wget wget http://peak.telecommunity.com/dist/ez_setup.py
+$ python ez_setup.py http://github.com/klbostee/typedbytes/tarball/release-0.3
+$ python ez_setup.py http://github.com/klbostee/dumbo/tarball/release-0.21.0
+</pre>
+
+h2. Version 0.20
+
+h3. As part of Hadoop <i>(mandatory)</i>
 
 <p>
 To build Dumbo, you just have to add it to the <i>src/contrib</i> directory of Hadoop (version 0.18) and build Hadoop:
@@ -17,7 +41,7 @@ bin  examples  lib
 The shell script <i>example</i> in the subdirectory <i>bin/</i> runs the <i>wordcount.py</i> example on Hadoop.
 </p>
 
-h2. As a Python module <i>(optional)</i>
+h3. As a Python module <i>(optional)</i>
 
 <p>
 You can also install Dumbo as a Python module on your system: 
