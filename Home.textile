@@ -2,7 +2,7 @@ Dumbo is a Python module that allows you to easily write and run Hadoop streamin
 
 p=. <iframe src='http://docs.google.com/EmbedSlideshow?docid=d4zx22j_7d3njzjjh' frameborder='0' width='410' height='342'></iframe>
 
-h1. Quick Installation
+h1. Installation
 
 <pre>
 wget http://github.com/klbostee/dumbo/tarball/release-0.16
