@@ -96,7 +96,7 @@ class DailyMapper:
 def FilterMapper:
     def __init__(self):
         import os
-        self.mincount = int(os.environ["mincount"])
+        self.mincount = int(self.params["mincount"])
     def __call__(self,key,value):
         ip,date = key
         if value >= self.mincount: yield ip,1
@@ -116,7 +116,7 @@ Running this program can be done as follows:
 $ dumbo start dailycount.py -hadoop /usr/local/hadoop -input weblogs/2008/12/* \
 -output ipcounts -file excludes.txt -cmdenv mincount=100
 </pre>
-This example program illustrates how parameters can be be passed to Dumbo programs by means of the <i>-cmdenv</i> option, but even more interesting is that it consists of two MapReduce iterations. As shown by this program, a <i>Job</i> object can be used to register multiple iterations.
+This example program illustrates how parameters can be be passed to Dumbo programs by means of the <a href="http://dumbotics.com/2009/02/26/mapper-and-reducer-classes/"><i>-param</i> option</a>, but even more interesting is that it consists of two MapReduce iterations. As shown by this program, a <i>Job</i> object can be used to register multiple iterations.
 </p>
 <p>
 Note that you can also write
