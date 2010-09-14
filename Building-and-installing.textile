@@ -19,7 +19,7 @@ On the machine from which you want to run your Dumbo programs, do:
 <pre>
 $ wget http://peak.telecommunity.com/dist/ez_setup.py
 $ python ez_setup.py http://github.com/klbostee/typedbytes/tarball/release-0.3.4
-$ python ez_setup.py http://github.com/klbostee/dumbo/tarball/release-0.21.3
+$ python ez_setup.py http://github.com/klbostee/dumbo/tarball/release-0.21.4
 </pre>
 </p>
 
