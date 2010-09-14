@@ -8,7 +8,7 @@ tar zxvf klbostee-dumbo*
 cd klbostee-dumbo*
 sudo python setup.py install
 </pre>
-or
+or with git:
 <pre>
 git clone git://github.com/klbostee/dumbo.git
 cd dumbo
