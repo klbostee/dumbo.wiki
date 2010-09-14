@@ -1,0 +1,44 @@
+p. If they exists, Dumbo will read the config files <i>/etc/dumbo.conf</i> and <i>~/.dumborc</i> (the latter overrides the former when certain configuration settings appear in both). These files are "INI-files":http://docs.python.org/library/configparser.html that can contain the following sections:
+
+* <i>[common]</i>: default options for all commands
+* <i>[start]</i>: default options for the <i>dumbo start</i> command
+* <i>[cat]</i>: default options for the <i>dumbo cat</i> command
+* <i>[ls]</i>: default options for the <i>dumbo ls</i> command
+* <i>[rm]</i>: default options for the <i>dumbo rm</i> command
+* <i>[get]</i>: default options for the <i>dumbo put</i> command
+* <i>[put]</i>: default options for the <i>dumbo get</i> command
+* <i>[unix]</i>: default options for programs that run locally using UNIX pipes
+* <i>[streaming]</i>: default options for programs that run on Hadoop Streaming
+* <i>[hadoops]</i>: abbreviations for values of <i>-hadoop</i>
+* <i>[eggs]</i>: abbreviations for values of <i>-libegg</i>
+* <i>[jars]</i>: abbreviations for values of <i>-libjar</i>
+* <i>[inputformats]</i>: abbrevations for values of <i>-inputformat</i>
+
+Here is an example:
+
+bc.. [common]
+python: python2.5
+libegg_1: utils
+libegg_2: parse
+libjar_1: core
+libjar_2: charts
+
+[streaming]
+name: %(prog)s-%(output)s
+
+[hadoops]
+herd1: /usr/local/hadoop-herd1
+herd2: /usr/local/hadoop-herd2
+
+[jars]
+core: /usr/local/dumbo/jars/core.jar
+charts: /usr/local/dumbo/jars/charts.jar
+
+[eggs]
+utils: /usr/local/dumbo/eggs/utils-0.2-py2.5.egg
+parse: /usr/local/dumbo/eggs/parse-0.1-py2.5.egg
+
+[inputformats]
+customfile: com.mycompany.hadoop.mapred.CustomFileInputFormat
+
+p. As illustrated by this example, the problem of multiple settings requiring the same key can be avoided by appending <i>_&lt;index&gt;</i> to the keys.
