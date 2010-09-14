@@ -1,0 +1,22 @@
+Local run:
+<pre>
+python program.py map < input.txt | LC_ALL=C sort | python program.py red > output.txt 
+</pre>
+
+Distributed run on Hadoop:
+<pre>
+python -m dumbo program.py <options>
+</pre>
+Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming wiki):
+
+* -hadoop &lt;path to local hadoop&gt;  <i>(required)</i>
+* -input &lt;path to input on DFS&gt; <i>(required)</i>
+* -output &lt;path to output on DFS&gt; <i>(required)</i>
+* -python &lt;python command to use on nodes&gt; <i>(optional, "python" by default)</i>
+* -name &lt;job name&gt; <i>(optional, "program.py" by default)</i>
+* -numReduceTasks &lt;number&gt; <i>(optional, no sorting or reducing will take place if this is 0)</i>
+* -file &lt;local file&gt; <i>(optional, this file will be put in the dir where the python program gets executed)</i>
+* -cacheFile hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to file&gt;#&lt;link name&gt; <i>(optional, a link &lt;link name&gt; to the given file will be in the dir)</i>
+* -cacheArchive hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to jar&gt;#&lt;link name&gt; <i>(optional, link points to dir that contains files from given jar)</i>
+* -jobconf &lt;property name&gt;=&lt;value&gt; <i>(optional)</i>
+* -inputformat SequenceFileAsTextInputFormat <i>(optional, "TextInputFormat" by default)</i>
