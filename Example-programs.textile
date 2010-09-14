@@ -83,7 +83,7 @@ h3. greplogs.py
 
 <pre>
 def mapper(key,value):
-    if value.find("playground.last.fm") >= 0: yield value,
+    if "playground.last.fm" in value: yield value,
 
 if __name__ == "__main__":
     import dumbo
