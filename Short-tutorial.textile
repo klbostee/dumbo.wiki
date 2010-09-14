@@ -82,7 +82,7 @@ As you probably expected already, reducers and combiners can be classes as well.
 h2. Jobs and runners
 
 <p>
-Now, suppose that you want to find out for which IPs the daily counts are most often higher than a given number. The following program can be used to generate this information:
+Now, suppose that you want to find out for which IPs the daily counts are most often higher than a given number. The following Dumbo program <i>dailycount.py</i> can be used to generate this information:
 <pre>
 class DailyMapper:
     def __init__(self):
@@ -114,7 +114,7 @@ if __name__ == "__main__":
 </pre>
 Running this program can be done as follows:
 <pre>
-$ dumbo start ipcount.py -hadoop /usr/local/hadoop \
+$ dumbo start dailycount.py -hadoop /usr/local/hadoop \
 -input weblogs/2008/12/* -output ipcounts -inputformat text -file excludes.txt \
 -cmdenv mincount=100
 </pre>
@@ -145,6 +145,8 @@ On its own this might not make much of a difference, but using a runner does hav
 
 h2. Programs and starters
 
+<p>
+Starters are similar to runners, but instead of running a job they start a program. Less abstractly, a starter can simplify the start commands quite a lot. For instance, by adding the code
 <pre>
 def starter(program):
     year = prog.delopt("year")
@@ -154,15 +156,25 @@ def starter(program):
     if len(month) == 1: month = "0" + month
     prog.addopt("input","weblogs/%s/%s/*" % (year,month))
     prog.addopt("inputformat","text")
+    mincount = prog.delopt("mincount")
+    if not mincount: mincount = "100"
+    prog.addopt("cmdenv","mincount="+mincount)
 
 if __name__ == "__main__":
     import dumbo
     dumbo.main(runner,starter)
 </pre>
-
+to the example above, it can be started as follows:
 <pre>
-$ dumbo start ipcount.py -hadoop /usr/local/hadoop -year 2008 -month 12 -output ipcounts
+$ dumbo start dailycount.py -hadoop /usr/local/hadoop -year 2008 -month 12 -output ipcounts
 </pre>
+It can then also still be started without executing the starter by adding the option <i>-starter no</i>:
+<pre>
+$ dumbo start dailycount.py -hadoop /usr/local/hadoop \
+-input weblogs/2008/12/* -output ipcounts -inputformat text -file excludes.txt \
+-cmdenv mincount=100 -starter no
+</pre>
+</p>
 
 h2. Inputformats
 
