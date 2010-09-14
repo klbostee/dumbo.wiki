@@ -3,7 +3,7 @@ h2. Dumbo Version 0.21
 h3. Patching Hadoop
 
 <p>
-Just download the patches for "HADOOP-1722":http://issues.apache.org/jira/browse/HADOOP-1722, "HADOOP-5450":http://issues.apache.org/jira/browse/HADOOP-5450, and "MAPREDUCE-764":http://issues.apache.org/jira/browse/MAPREDUCE-764 and rebuild Hadoop after applying these patches (the order in which you apply the patches is important!):
+If you use an earlier version of Hadoop than 0.21 (which hasn't been released yet as of this writing), you first have to apply a few patches to Hadoop. More precisely, you then have to download the patches for "HADOOP-1722":http://issues.apache.org/jira/browse/HADOOP-1722, "HADOOP-5450":http://issues.apache.org/jira/browse/HADOOP-5450, and "MAPREDUCE-764":http://issues.apache.org/jira/browse/MAPREDUCE-764 and rebuild Hadoop after applying these patches (the order in which you apply the patches is important!):
 <pre><code>$ cd /path/to/hadoop
 $ patch -p0 < /path/to/HADOOP-1722.patch
 $ patch -p0 < /path/to/HADOOP-5450.patch
