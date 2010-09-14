@@ -21,7 +21,7 @@ python -m dumbo program.py <options>
 </pre>
 Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming wiki):
 
-* -hadoop <path to local hadoop> ''(required)''
+* -hadoop &lt;path to local hadoop> ''(required)''
 * -input <path to input on DFS> ''(required)''
 * -output <path to output on DFS> ''(required)''
 * -python <python command to use on nodes> ''(optional, "python" by default)''
