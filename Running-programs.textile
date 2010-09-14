@@ -15,8 +15,8 @@ Other useful options are (see also the  Hadoop streaming "page":http://hadoop.ap
 * -input &lt;additional DFS input path&gt;
 * -python &lt;python command to use on nodes&gt; <i>("python" by default)</i>
 * -name &lt;job name&gt; <i>("program.py" by default)</i>
-* -nummaptasks &lt;number&gt;
-* -numreducetasks &lt;number&gt; <i>(no sorting or reducing will take place if this is 0)</i>
+* -numMapTasks &lt;number&gt;
+* -numReduceTasks &lt;number&gt; <i>(no sorting or reducing will take place if this is 0)</i>
 * -priority &lt;priority value&gt;
 * -libjar &lt;path to jar&gt; <i>(this jar gets put in the class path)</i>
 * -libegg &lt;path to egg&gt; <i>(this egg gets put in the Python path)</i>
