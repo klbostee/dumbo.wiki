@@ -3,24 +3,22 @@ h2. Dumbo Version 0.21
 h3. Patching Hadoop
 
 <p>
-Just download the patches for "HADOOP-1722":https://issues.apache.org/jira/browse/HADOOP-1722 and "HADOOP-5450":https://issues.apache.org/jira/browse/HADOOP-5450 and rebuild Hadoop after applying these patches (the order in which you apply the patches is important!):
-<pre>
-$ cd /path/to/hadoop
+Just download the patches for "HADOOP-1722":http://issues.apache.org/jira/browse/HADOOP-1722, "HADOOP-5450":http://issues.apache.org/jira/browse/HADOOP-5450, and "MAPREDUCE-764":http://issues.apache.org/jira/browse/MAPREDUCE-764 and rebuild Hadoop after applying these patches (the order in which you apply the patches is important!):
+<pre><code>$ cd /path/to/hadoop
 $ patch -p0 < /path/to/HADOOP-1722.patch
 $ patch -p0 < /path/to/HADOOP-5450.patch
+$ patch -p0 < /path/to/MAPREDUCE-764.patch
 $ ant package
-</pre>
-If you want to use Dumbo's convenient "joining abstraction":http://dumbotics.com/2009/05/15/hiding-join-keys/, you need to apply "HADOOP-5528":https://issues.apache.org/jira/browse/HADOOP-5528 as well.
+</code></pre>If you want to use Dumbo's convenient "joining abstraction":http://dumbotics.com/2009/05/15/hiding-join-keys/, you need to apply "HADOOP-5528":https://issues.apache.org/jira/browse/HADOOP-5528 as well.
 </p>
 
 h3. Installing Dumbo
 
 <p>
 On the machine from which you want to run your Dumbo programs, do:
-<pre>
-$ wget http://peak.telecommunity.com/dist/ez_setup.py
+<pre><code>$ wget http://peak.telecommunity.com/dist/ez_setup.py
 $ python ez_setup.py dumbo
-</pre>
+</code></pre>
 </p>
 
 h2. Dumbo Version 0.20
@@ -29,28 +27,22 @@ h3. As part of Hadoop <i>(mandatory)</i>
 
 <p>
 To build Dumbo, you just have to add it to the <i>src/contrib</i> directory of Hadoop (version 0.18) and build Hadoop:
-<pre>
-$ wget http://github.com/klbostee/dumbo/tarball/release-0.20.28 -O dumbo.tar.gz
+<pre><code>$ wget http://github.com/klbostee/dumbo/tarball/release-0.20.28 -O dumbo.tar.gz
 $ tar zxvf dumbo.tar.gz
 $ mv klbostee-dumbo* $HADOOP_HOME/src/contrib/dumbo
 $ cd $HADOOP_HOME
 $ ant package
-</pre>
-This should generate a Hadoop build in <i>build/</i> that contains a <i>contrib/dumbo</i> directory:
-<pre>
-$ ls build/hadoop-*/contrib/dumbo
+</code></pre>This should generate a Hadoop build in <i>build/</i> that contains a <i>contrib/dumbo</i> directory:
+<pre><code>$ ls build/hadoop-*/contrib/dumbo
 bin  examples  lib
-</pre>
-The shell script <i>example</i> in the subdirectory <i>bin/</i> runs the <i>wordcount.py</i> example on Hadoop.
+</code></pre>The shell script <i>example</i> in the subdirectory <i>bin/</i> runs the <i>wordcount.py</i> example on Hadoop.
 </p>
 
 h3. As a Python module <i>(optional)</i>
 
 <p>
 You can also install Dumbo as a Python module on your system: 
-<pre>
-$ cd $HADOOP_HOME/src/contrib/dumbo
+<pre><code>$ cd $HADOOP_HOME/src/contrib/dumbo
 $ sudo ant install_pymod
-</pre>
-This additional installation step is not required, but we do recommend it because it allows you to run programs locally using UNIX pipes, which can be very useful for debugging. The <i>dumbo</i> command that gets added to <i>/usr/bin</i> by this optional installation step can be used in the same way as <i>$HADOOP_HOME/build/hadoop-*/contrib/dumbo/bin/dumbo</i>. The only difference is that it requires an additional <i>-hadoop &lt;path_to_hadoop_dir&gt;</i> option. Hence, this same command can be used to run programs on different Hadoop clusters, and by omitting the <i>-hadoop</i> option you can run a Dumbo program locally using UNIX pipes.
+</code></pre>This additional installation step is not required, but we do recommend it because it allows you to run programs locally using UNIX pipes, which can be very useful for debugging. The <i>dumbo</i> command that gets added to <i>/usr/bin</i> by this optional installation step can be used in the same way as <i>$HADOOP_HOME/build/hadoop-*/contrib/dumbo/bin/dumbo</i>. The only difference is that it requires an additional <i>-hadoop &lt;path_to_hadoop_dir&gt;</i> option. Hence, this same command can be used to run programs on different Hadoop clusters, and by omitting the <i>-hadoop</i> option you can run a Dumbo program locally using UNIX pipes.
 </p>
