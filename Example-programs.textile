@@ -1,6 +1,6 @@
 They don't illustrate all of Dumbo's nifty features, but you should be able to get the basics from these examples (read "dumbo.py":http://github.com/klbostee/dumbo/tree/master/src/python/dumbo.py to get familiar with the rest!). Some of these examples can also be found "here":http://github.com/klbostee/dumbo/tree/master/examples with additional info in the form of docstrings.
 
-h3. simplewordcount.py
+h3. wordcount.py
 
 <pre>
 def mapper(key,value):
@@ -12,27 +12,6 @@ def reducer(key,values):
 if __name__ == "__main__":
     import dumbo
     dumbo.run(mapper,reducer)
-</pre>
-
-h3. wordcount.py
-
-<pre>
-def loadexcludes():
-    global excludes
-    file = open("excludes.txt","r")
-    excludes = set(line.strip() for line in file)
-    file.close()
-
-def mapper(key,value):
-    for word in value.split():
-        if not (word in excludes): yield word,1
-
-def reducer(key,values):
-    yield key,sum(values)
-
-if __name__ == "__main__":
-    import dumbo
-    dumbo.run(mapper,reducer,combiner=reducer,mapconf=loadexcludes)
 </pre>
 
 h3. oowordcount.py
@@ -88,22 +67,4 @@ def mapper(key,value):
 if __name__ == "__main__":
     import dumbo
     dumbo.run(mapper)
-</pre>
-
-h3. sumnorm.py
-
-<pre>
-def mapper(key,value):
-    parts = value.split()
-    yield parts[0],(parts[1:-1],float(parts[-1]))
-
-def reducer(key,values):
-    values = list(values)
-    s = sum(map(lambda x: x[1],values))
-    for value in values:
-        yield [key]+value[0],int(value[1]*100/s)
-
-if __name__ == "__main__":
-    import dumbo
-    dumbo.run(mapper,reducer)
 </pre>
