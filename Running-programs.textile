@@ -23,11 +23,3 @@ Options (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/doc
 * -priority &lt;priority value&gt;
 * -jobconf &lt;property name&gt;=&lt;value&gt;
 * -inputformat &lt;name of InputFormat class, or one of the defined abbreviations)&gt; <i>("textascode" and "sequencefileascode" are useful abbreviations)</i>
-
-h3. Footnotes
-
-<b>1.</b> The (&lt;n&gt;+1)-th iteration of a Dumbo program can be run locally as follows:
-<pre>
-python program.py map <n> < input.txt | LC_ALL=C sort | python program.py red <n> > output.txt 
-</pre>
-If &lt;n&gt; is not given then it is set to 0 by default.
