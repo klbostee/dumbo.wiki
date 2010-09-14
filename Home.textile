@@ -2,10 +2,11 @@ Dumbo is a Python module that allows you to easily write and run Hadoop streamin
 
 h1. Installation
 
-<pre><code>cg-clone git://github.com/klbostee/dumbo.git
+<pre>
+cg-clone git://github.com/klbostee/dumbo.git
 cd dumbo
 sudo python setup.py install
-</code></pre>
+</pre>
 
 h1. Running programs
 
@@ -15,8 +16,9 @@ python program.py map < input.txt | LC_ALL=C sort | python program.py red > outp
 </pre>
 
 Distributed run on Hadoop:
-<pre><code>python -m dumbo program.py <options>
-<code></pre>
+<pre>
+python -m dumbo program.py <options>
+</pre>
 Options (see also Hadoop streaming [http://hadoop.apache.org/core/docs/r0.15.2/streaming.html page] and [http://wiki.apache.org/hadoop/HadoopStreaming wiki]):
 * -hadoop <path to local hadoop> ''(required)''
 * -input <path to input on DFS> ''(required)''
