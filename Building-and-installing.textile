@@ -10,6 +10,7 @@ sudo ant install_pymod
 h2. Hadoop Jar
 
 <pre>
+cd ..
 mv klbostee-dumbo* $HADOOP_HOME/src/contrib/dumbo
 cd $HADOOP_HOME
 ant package
