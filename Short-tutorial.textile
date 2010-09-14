@@ -114,7 +114,7 @@ if __name__ == "__main__":
 Running this program can be done as follows:
 <pre>
 $ dumbo start dailycount.py -hadoop /usr/local/hadoop -input weblogs/2008/12/* \
--output ipcounts -file excludes.txt -cmdenv mincount=100
+-output ipcounts -file excludes.txt -param mincount=100
 </pre>
 This example program illustrates how parameters can be be passed to Dumbo programs by means of the <a href="http://dumbotics.com/2009/02/26/mapper-and-reducer-classes/"><i>-param</i> option</a>, but even more interesting is that it consists of two MapReduce iterations. As shown by this program, a <i>Job</i> object can be used to register multiple iterations.
 </p>
@@ -155,7 +155,7 @@ def starter(program):
     program.addopt("input","weblogs/%s/%s/*" % (year,month))
     mincount = prog.delopt("mincount")
     if not mincount: mincount = "100"
-    program.addopt("cmdenv","mincount="+mincount)
+    program.addopt("param","mincount="+mincount)
 
 if __name__ == "__main__":
     import dumbo
@@ -168,7 +168,7 @@ $ dumbo start dailycount.py -hadoop /usr/local/hadoop -year 2008 -month 12 -outp
 It can then also still be started without executing the starter by adding the option <i>-starter no</i>:
 <pre>
 $ dumbo start dailycount.py -hadoop /usr/local/hadoop -input weblogs/2008/12/* \
--output ipcounts -file excludes.txt -cmdenv mincount=100 -starter no
+-output ipcounts -file excludes.txt -param mincount=100 -starter no
 </pre>
 </p>
 
