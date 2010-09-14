@@ -3,7 +3,7 @@ h2. As part of Hadoop <i>(mandatory)</i>
 <p>
 To build Dumbo, you just have to add it to the <i>src/contrib</i> directory of Hadoop (version 0.18 or higher) and build Hadoop:
 <pre>
-$ wget http://github.com/klbostee/dumbo/tarball/release-0.20.13 -O dumbo.tar.gz
+$ wget http://github.com/klbostee/dumbo/tarball/release-0.20.15 -O dumbo.tar.gz
 $ tar zxvf dumbo.tar.gz
 $ mv klbostee-dumbo* $HADOOP_HOME/src/contrib/dumbo
 $ cd $HADOOP_HOME
