@@ -217,6 +217,7 @@ libegg_1: utils
 libegg_2: parse
 
 [streaming]
+name: %(prog)s-%(output)s
 libjar_1: core
 libjar_2: charts
 
