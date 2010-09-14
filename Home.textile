@@ -6,3 +6,27 @@ h1. Installation
 cd dumbo
 sudo python setup.py install
 </code></pre>
+
+h1. Running programs
+
+Local run:
+<pre>
+python program.py map < input.txt | LC_ALL=C sort | python program.py red > output.txt 
+</pre>
+
+Distributed run on Hadoop:
+<pre><code>python -m dumbo program.py <options>
+<code></pre>
+Options (see also Hadoop streaming [http://hadoop.apache.org/core/docs/r0.15.2/streaming.html page] and [http://wiki.apache.org/hadoop/HadoopStreaming wiki]):
+* -hadoop <path to local hadoop> ''(required)''
+* -input <path to input on DFS> ''(required)''
+* -output <path to output on DFS> ''(required)''
+* -python <python command to use on nodes> ''(optional, "python" by default)''
+* -name <job name> ''(optional, "program.py" by default)''
+* -numReduceTasks <number> ''(optional, no sorting or reducing will take place if this is 0)''
+* -file <local file> ''(optional, this file will be put in the dir where the python program gets executed)''
+* -cacheFile hdfs://<host>:<fs_port>/<path to file>#<link name> ''(optional, a link <link name> to the given file will be in the dir)''
+* -cacheArchive hdfs://<host>:<fs_port>/<path to jar>#<link name> ''(optional, link points to dir that contains files from given jar)''
+* -jobconf <property name>=<value> ''(optional)''
+* -inputformat SequenceFileAsTextInputFormat ''(optional, "TextInputFormat" by default)''
+Example:
