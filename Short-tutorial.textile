@@ -91,7 +91,7 @@ class DailyMapper:
     def __call__(self,key,value):
         parts = value.split(" ")
         ip,date = parts[0],parts[3][1:].split(":")[0]
-        yield (ip,date),1
+        if not ip in self.excludes: yield (ip,date),1
 
 def FilterMapper:
     def __init__(self):
