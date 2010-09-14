@@ -200,10 +200,15 @@ h2. Configuration files
 <p>
 If they exists, Dumbo will read the config files <i>/etc/dumbo.conf</i> and <i>~/.dumborc</i> (the latter overrides the former when certain configuration settings appear in both). These files are "INI-files":http://docs.python.org/library/configparser.html that can contain the following sections:
 
-* <i>[common]</i>: default options for all programs
+* <i>[common]</i>: default options for all commands
+* <i>[start]</i>: default options for the <i>dumbo start</i> command
+* <i>[cat]</i>: default options for the <i>dumbo cat</i> command
+* <i>[ls]</i>: default options for the <i>dumbo ls</i> command
+* <i>[rm]</i>: default options for the <i>dumbo rm</i> command
+* <i>[get]</i>: default options for the <i>dumbo put</i> command
+* <i>[put]</i>: default options for the <i>dumbo get</i> command
 * <i>[unix]</i>: default options for programs that run locally using UNIX pipes
 * <i>[streaming]</i>: default options for programs that run on Hadoop Streaming
-* <i>[cat]</i>: default options for <i>dumbo cat</i>
 * <i>[hadoops]</i>: abbreviations for values of <i>-hadoop</i>
 * <i>[eggs]</i>: abbreviations for values of <i>-libegg</i>
 * <i>[jars]</i>: abbreviations for values of <i>-libjar</i>
@@ -215,15 +220,11 @@ Here is an example:
 python: python2.5
 libegg_1: utils
 libegg_2: parse
+libjar_1: core
+libjar_2: charts
 
 [streaming]
 name: %(prog)s-%(output)s
-libjar_1: core
-libjar_2: charts
-
-[cat]
-libjar_1: core
-libjar_2: charts
 
 [hadoops]
 herd1: /usr/local/hadoop-herd1
