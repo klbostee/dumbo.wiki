@@ -25,5 +25,5 @@ Other useful options are (see also the  Hadoop streaming "page":http://hadoop.ap
 * -cacheArchive hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to jar&gt;#&lt;link name&gt; <i>(link points to dir that contains files from given jar)</i>
 * -cmdenv  &lt;env var name&gt;=&lt;value&gt;
 * -jobconf &lt;property name&gt;=&lt;value&gt;
-* -addpath yes <i>(change each key into a tuple consisting of the path of the input file and the original key)</i>
+* -addpath yes <i>(replace each input key by a tuple consisting of the path of the corresponding input file and the original key)</i>
 * -fake yes <i>(fake run, only prints the underlying shell commands but does not actually execute them)</i>
