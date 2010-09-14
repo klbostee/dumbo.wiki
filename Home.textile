@@ -32,3 +32,81 @@ Options (see also Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.
 * -cacheArchive hdfs://&lt;host&gt;:&lt;fs_port&gt;/&lt;path to jar&gt;#&lt;link name&gt; <i>(optional, link points to dir that contains files from given jar)</i>
 * -jobconf &lt;property name&gt;=&lt;value&gt; <i>(optional)</i>
 * -inputformat SequenceFileAsTextInputFormat <i>(optional, "TextInputFormat" by default)</i>
+
+h1. Example programs
+
+They don't illustrate all of Dumbo's nifty features, but you should be able to get the basics from these examples (read dumbo.py to get familiar with the rest!);
+
+h2. wordcount.py
+
+<pre>
+excludes = None
+
+def loadexcludes():
+    global excludes
+    file = open("excludes.txt","r")
+    excludes = set(line.strip() for line in file)
+    file.close()
+
+def mapper(key,value):
+    for word in value.split():
+        if not (word in excludes): yield word,1
+
+def reducer(key,values):
+    yield key,sum(values)
+
+if __name__ == "__main__":
+    import dumbo
+    dumbo.run(mapper,reducer,combiner=reducer,mapconf=loadexcludes)
+</pre>
+
+h2. oowordcount.py
+
+<pre>
+class Mapper:
+    def conf(self):
+        file = open("excludes.txt","r")
+        self.excludes = set(line.strip() for line in file)
+        file.close()
+
+    def map(key,value):
+        for word in value.split():
+            if not (word in self.excludes): yield word,1
+
+def reducer(key,values):
+    yield key,sum(values)
+
+if __name__ == "__main__":
+    import dumbo
+    mapper = Mapper()
+    dumbo.run(mapper.map,reducer,combiner=reducer,mapconf=mapper.conf)
+</pre>
+
+h2. greplogs.py
+
+<pre>
+def mapper(key,value):
+    if value.find("playground.last.fm") >= 0: yield value,
+
+if __name__ == "__main__":
+    import dumbo
+    dumbo.run(mapper)
+</pre>
+
+h2. sumnorm.py
+
+<pre>
+def mapper(key,value):
+    parts = value.split()
+    yield parts[0],(parts[1:-1],float(parts[-1]))
+
+def reducer(key,values):
+    values = list(values)
+    s = sum(map(lambda x: x[1],values))
+    for value in values:
+        yield [key]+value[0],int(value[1]*100/s)
+
+if __name__ == "__main__":
+    import dumbo
+    dumbo.run(mapper,reducer)
+</pre>
