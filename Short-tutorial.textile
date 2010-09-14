@@ -33,7 +33,7 @@ $ dumbo cat ipcounts | sort -k2,2nr | head -n 5
 you actually do something very similar to the UNIX command given above. The mapper and reducer run as separate UNIX processes, and the output from the mapper process is piped through <i>sort</i> before it goes to the reducer process. However, by adding the <i>-hadoop</i> option, this Dumbo program can be run on a whole "Hadoop":http://hadoop.apache.org/core cluster instead of a single UNIX machine, which allows you to generate the top 5 for gigabytes or even terabytes of weblogs. For instance, if Hadoop is installed in <i>/usr/local/hadoop</i> on the machine from which you run your jobs, and your weblogs are put in directories of the form <i>weblogs/&lt;year&gt;/&lt;month&gt;/&lt;day&gt;/</i> on the "HDFS":http://hadoop.apache.org/core/docs/current/hdfs_design.html, then you can generate the top 5 for December 2008 as follows:
 <pre>
 $ dumbo start ipcount.py -hadoop /usr/local/hadoop -input weblogs/2008/12/* -output ipcounts
-$ dumbo cat ipcounts -hadoop /usr/local/hadoop | sort -k2,2nr | head -n 5 
+$ dumbo cat ipcounts/part* -hadoop /usr/local/hadoop | sort -k2,2nr | head -n 5 
 </pre>
 When your Hadoop cluster is large enough, this will still work if your website gets millions of page views every day, whereas the corresponding UNIX command would probably not be able to get the job done when the log files are that big.
 </p>
