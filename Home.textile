@@ -10,12 +10,6 @@ tar zxvf klbostee-dumbo*
 cd klbostee-dumbo*
 sudo ant install_pymod
 </pre>
-or with git:
-<pre>
-git clone git://github.com/klbostee/dumbo.git
-cd dumbo
-sudo ant install_pymod
-</pre>
 
 h1. Documentation
 
