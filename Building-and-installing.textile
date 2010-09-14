@@ -1,4 +1,4 @@
-h2. Version 0.21
+h2. Dumbo Version 0.21
 
 h3. Patching Hadoop
 
@@ -23,7 +23,7 @@ $ python ez_setup.py dumbo
 </pre>
 </p>
 
-h2. Version 0.20
+h2. Dumbo Version 0.20
 
 h3. As part of Hadoop <i>(mandatory)</i>
 
