@@ -185,13 +185,13 @@ Since <i>auto</i> is the default value, it usually is not necessary to use the <
 
 In case of text files, each input value is a string that corresponds to one line of the file and the keys are the offsets of the lines in the files (as Python integers). For sequence files, however, the type of the values can differ from file to file. Most common "writables":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/io/Writable.html are converted to suitable Python types, and the remaining writables are converted to a string by means of their <i>toString()</i> method. "Hadoop records":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/io/Writable.html are converted to tuples consisting of the values of their attributes.
 
-Another possible value for the <i>-inputformat</i> option is <i>code</i>. This value was added for dealing with the files outputted by Dumbo, but since the output files on Hadoop really are sequence files containing CodeWritable objects, <i>sequencefile</i> and hence also <i>auto</i> work for these files as well. For local runs, however, it is necessary to use the option <i>-inputformat code</i> when you want to take output files as input, since Dumbo programs that run locally cannot deal with sequence files (and therefore their output is stored in special text files instead of sequence files).
+Another possible value for the <i>-inputformat</i> option is <i>code</i>. This value was added for dealing with the files outputted by Dumbo, but since the output files on Hadoop really are sequence files containing CodeWritable objects, <i>sequencefile</i> and hence also <i>auto</i> work for these files as well. For local runs, however, it is necessary to use the option <i>-inputformat code</i> when you want to take output files as input, since Dumbo programs that run locally cannot deal with sequence files (and therefore their output is stored in special text files instead of sequence files). To print a file on the HDFS as a code file for local processing, you can use the <i>dumbo cat</i> with the option <i>-ascode yes</i>.
 </p>
 
 h2. Eggs and jars
 
 <p>
-TODO
+Python modules contained in "eggs":http://peak.telecommunity.com/DevCenter/PythonEggs can be used in Dumbo programs by adding <i>-libegg &lt;path_to_egg&gt;</i> options. Similarly, jars can used by adding <i>-libjar &lt;path_to_jar&gt;</i> options. A common use case for this is when the input consists of sequence files that contain custom Hadoop records. In order to be able to read such input, the classes for the records need to be on the classpath, and adding a <i>-libjar</i> for the jar(s) that contain(s) these classes is a possible way of doing this.
 </p>
 
 h2. Configuration files
