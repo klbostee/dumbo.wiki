@@ -56,7 +56,7 @@ class Mapper:
         self.excludes = set(line.strip() for line in file)
         file.close()
     def __call__(self,key,value):
-        ip = yield value.split(" ")[0]
+        ip = value.split(" ")[0]
         if not ip in self.excludes: yield ip,1
 
 def reducer(key,values):
