@@ -3,15 +3,16 @@ They don't illustrate all of Dumbo's nifty features, but you should be able to g
 h3. wordcount.py
 
 <pre>
-def mapper(key,value):
-    for word in value.split(): yield word,1
+def mapper(key, value):
+    for word in value.split():
+        yield word, 1
 
-def reducer(key,values):
-    yield key,sum(values)
+def reducer(key, values):
+    yield key, sum(values)
 
 if __name__ == "__main__":
     import dumbo
-    dumbo.run(mapper,reducer)
+    dumbo.run(mapper, reducer)
 </pre>
 
 h3. oowordcount.py
@@ -19,50 +20,55 @@ h3. oowordcount.py
 <pre>
 class Mapper:
     def __init__(self):
-        file = open("excludes.txt","r")
+        file = open("excludes.txt", "r")
         self.excludes = set(line.strip() for line in file)
         file.close()
-    def __call__(self,key,value):
+    def __call__(self, key, value):
         for word in value.split():
-            if not word in self.excludes: yield word,1
+            if not word in self.excludes:
+                yield word, 1
 
-def reducer(key,values):
-    yield key,sum(values)
+def reducer(key, values):
+    yield key, sum(values)
 
 if __name__ == "__main__":
     import dumbo
-    dumbo.run(Mapper,reducer,reducer)
+    dumbo.run(Mapper, reducer, reducer)
 </pre>
 
 h3. itertwice.py
 
 <pre>
-def mapper1(key,value):
-    for word in value.split(): yield word,1
+def mapper1(key, value):
+    for word in value.split():
+        yield word, 1
 
-def mapper2(key,value):
-    for letter in key: yield letter,1
+def mapper2(key, value):
+    for letter in key:
+        yield letter, 1
 
-def reducer1(key,values):
+def reducer1(key, values):
     count = sum(values)
-    if count > 1: yield key,count
+    if count > 1:
+        yield key, count
 
-def reducer2(key,values):
-    yield key,sum(values)
+def reducer2(key, values):
+    yield key, sum(values)
 
 if __name__ == "__main__":
     import dumbo
     job = dumbo.Job()
-    job.additer(mapper1,reducer1,reducer2)
-    job.additer(mapper2,reducer2,reducer2)
+    job.additer(mapper1, reducer1, reducer2)
+    job.additer(mapper2, reducer2, reducer2)
     job.run()
 </pre>
 
 h3. greplogs.py
 
 <pre>
-def mapper(key,value):
-    if "playground.last.fm" in value: yield key,value
+def mapper(key, value):
+    if "playground.last.fm" in value:
+        yield key, value
 
 if __name__ == "__main__":
     import dumbo
