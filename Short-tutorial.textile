@@ -8,10 +8,6 @@ This short tutorial quickly guides you through the most important aspects of Dum
 # "Input formats":#input_formats
 # "Eggs and jars":#eggs_and_jars
 
-<hr/>
-*Note*: _An extended and more polished version of this tutorial can be found in chapter 8 of "this":http://users.ugent.be/~klbostee/thesis.pdf dissertation._
-<hr/>
-
 <a name=prerequisites></a>
 
 h2. Prerequisites
@@ -113,7 +109,7 @@ def FilterMapper:
     def __call__(self, key, value):
         ip, date = key
         if value >= self.mincount:
-            yield ip,1
+            yield ip, 1
 
 def reducer(key, values):
     yield key, sum(values)
@@ -175,8 +171,8 @@ bc.. def starter(program):
     if not mincount:
         mincount = "100"
 
-    program.addopt("input", "weblogs/%s/%s/*" % (year,month))
-    program.addopt("param", "mincount="+mincount)
+    program.addopt("input", "weblogs/%s/%s/*" % (year, month))
+    program.addopt("param", "mincount=" + mincount)
     program.addopt("file", "excludes.txt")
 
 if __name__ == "__main__":
@@ -217,9 +213,10 @@ p. Python modules contained in "eggs":http://peak.telecommunity.com/DevCenter/Py
 
 h2. Further reading
 
+* Chapter 8 of "this":http://users.ugent.be/~klbostee/thesis.pdf dissertation
 * "Dumbo on Cloudera's distribution":http://dumbotics.com/2009/05/31/dumbo-on-clouderas-distribution/
 * "Joining abstraction":http://dumbotics.com/2009/05/15/hiding-join-keys/
 * "The @opt decorator":http://dumbotics.com/2009/05/13/the-opt-decorator/
 * "Integration with Java code":http://dumbotics.com/2009/06/16/integration-with-java-code/
 * "Consuming Dumbo output with Pig":http://dumbotics.com/2010/02/05/consuming-dumbo-output-with-pig/
-* other posts on "Dumbotics":http://dumbotics.com
+* Other posts on "Dumbotics":http://dumbotics.com
