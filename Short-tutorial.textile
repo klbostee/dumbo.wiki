@@ -70,7 +70,8 @@ bc.. class Mapper:
         file.close()
     def __call__(self, key, value):
         ip = value.split(" ")[0]
-        if not ip in self.excludes: yield ip, 1
+        if not ip in self.excludes:
+            yield ip, 1
 
 def reducer(key, values):
     yield key, sum(values)
@@ -135,7 +136,7 @@ p. Note that you can also write
 
 bc.. def runner(job):
     job.additer(DailyMapper, reducer, combiner=reducer)
-    job.additer(FilterMapper, reducer ,combiner=reducer)
+    job.additer(FilterMapper, reducer, combiner=reducer)
 
 if __name__ == "__main__":
     import dumbo
@@ -161,6 +162,8 @@ p. Starters are similar to runners, but instead of running a job they start a pr
 bc.. def starter(program):
     year = program.delopt("year")
     if not year:
+        # an alternative (and probably better) way to
+        # bail out is to raise dumbo.Error(msg)
         return "'year' not specified"
 
     month = program.delopt("month")
