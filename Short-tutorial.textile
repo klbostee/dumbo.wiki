@@ -102,16 +102,16 @@ bc.. class DailyMapper:
         file.close()
     def __call__(self, key, value):
         parts = value.split(" ")
-        ip,date = parts[0],parts[3][1:].split(":")[0]
+        ip, date = parts[0], parts[3][1:].split(":")[0]
         if not ip in self.excludes:
-            yield (ip,date), 1
+            yield (ip, date), 1
 
 def FilterMapper:
     def __init__(self):
         import os
         self.mincount = int(self.params["mincount"])
     def __call__(self, key, value):
-        ip,date = key
+        ip, date = key
         if value >= self.mincount:
             yield ip,1
 
