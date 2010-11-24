@@ -9,7 +9,7 @@ This short tutorial quickly guides you through the most important aspects of Dum
 # "Eggs and jars":#eggs_and_jars
 
 <hr/>
-*Note*: _An extended and more polished version of this tutorial can be found in chapter 8 of "this":http://users.ugent.be/~klbostee/thesis.pdf disseration._
+*Note*: _An extended and more polished version of this tutorial can be found in chapter 8 of "this":http://users.ugent.be/~klbostee/thesis.pdf dissertation._
 <hr/>
 
 <a name=prerequisites></a>
