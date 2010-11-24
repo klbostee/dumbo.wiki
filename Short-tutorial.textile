@@ -28,15 +28,15 @@ bc.. $ cut -d ' ' -f 1 access.log | sort | uniq -c | sort -nr | head -n 5
 
 p. The following Dumbo program <i>ipcount.py</i> provides an alternatives solution:
 
-bc.. def mapper(key,value):
-    yield value.split(" ")[0],1
+bc.. def mapper(key, value):
+    yield value.split(" ")[0], 1
 
-def reducer(key,values):
-    yield key,sum(values)
+def reducer(key, values):
+    yield key, sum(values)
 
 if __name__ == "__main__":
     import dumbo
-    dumbo.run(mapper,reducer,combiner=reducer)
+    dumbo.run(mapper, reducer, combiner=reducer)
 
 p. When you run this program by executing the commands
 
@@ -65,19 +65,19 @@ p. The following Dumbo program is such an extension of the previous program:
 
 bc.. class Mapper:
     def __init__(self):
-        file = open("excludes.txt","r")
+        file = open("excludes.txt", "r")
         self.excludes = set(line.strip() for line in file)
         file.close()
-    def __call__(self,key,value):
+    def __call__(self, key, value):
         ip = value.split(" ")[0]
-        if not ip in self.excludes: yield ip,1
+        if not ip in self.excludes: yield ip, 1
 
-def reducer(key,values):
-    yield key,sum(values)
+def reducer(key, values):
+    yield key, sum(values)
 
 if __name__ == "__main__":
     import dumbo
-    dumbo.run(Mapper,reducer,combiner=reducer)
+    dumbo.run(Mapper, reducer, combiner=reducer)
 
 p. The main difference between this program and the previous one is that the mapper is a class in this case. Since an instance of this class is created just before the mapping is started, you can use the constructor for initializations like, e.g., reading a file. When running this program, you need to make sure that the file <i>excludes.txt</i> is put in the working directory on each cluster node. This can be done with the <i>-file</i> option:
 
@@ -99,27 +99,29 @@ bc.. class DailyMapper:
         file = open("excludes.txt","r")
         self.excludes = set(line.strip() for line in file)
         file.close()
-    def __call__(self,key,value):
+    def __call__(self, key, value):
         parts = value.split(" ")
         ip,date = parts[0],parts[3][1:].split(":")[0]
-        if not ip in self.excludes: yield (ip,date),1
+        if not ip in self.excludes:
+            yield (ip,date), 1
 
 def FilterMapper:
     def __init__(self):
         import os
         self.mincount = int(self.params["mincount"])
-    def __call__(self,key,value):
+    def __call__(self, key, value):
         ip,date = key
-        if value >= self.mincount: yield ip,1
+        if value >= self.mincount:
+            yield ip,1
 
-def reducer(key,values):
-    yield key,sum(values)
+def reducer(key, values):
+    yield key, sum(values)
 
 if __name__ == "__main__":
     import dumbo
     job = dumbo.Job()
-    job.additer(DailyMapper,reducer,combiner=reducer)
-    job.additer(FilterMapper,reducer,combiner=reducer)
+    job.additer(DailyMapper, reducer, combiner=reducer)
+    job.additer(FilterMapper, reducer, combiner=reducer)
     job.run()
 
 p. Running this program can be done as follows:
@@ -132,8 +134,8 @@ p. This example program illustrates how parameters can be be passed to Dumbo pro
 p. Note that you can also write
 
 bc.. def runner(job):
-    job.additer(DailyMapper,reducer,combiner=reducer)
-    job.additer(FilterMapper,reducer,combiner=reducer)
+    job.additer(DailyMapper, reducer, combiner=reducer)
+    job.additer(FilterMapper, reducer ,combiner=reducer)
 
 if __name__ == "__main__":
     import dumbo
@@ -144,8 +146,8 @@ p. instead of
 bc.. if __name__ == "__main__":
     import dumbo
     job = dumbo.Job()
-    job.additer(DailyMapper,reducer,combiner=reducer)
-    job.additer(FilterMapper,reducer,combiner=reducer)
+    job.additer(DailyMapper, reducer, combiner=reducer)
+    job.additer(FilterMapper, reducer, combiner=reducer)
     job.run()
 
 p. On its own this might not make much of a difference, but using a runner does have an important advantage, namely, that you can also use a starter then.
@@ -158,22 +160,25 @@ p. Starters are similar to runners, but instead of running a job they start a pr
 
 bc.. def starter(program):
     year = program.delopt("year")
-    if not year: return "'year' not specified"
+    if not year:
+        return "'year' not specified"
 
     month = program.delopt("month")
     if not month: return "'month' not specified"
-    if len(month) == 1: month = "0" + month
+    if len(month) == 1:
+        month = "0" + month
 
     mincount = program.delopt("mincount")
-    if not mincount: mincount = "100"
+    if not mincount:
+        mincount = "100"
 
-    program.addopt("input","weblogs/%s/%s/*" % (year,month))
-    program.addopt("param","mincount="+mincount)
-    program.addopt("file","excludes.txt")
+    program.addopt("input", "weblogs/%s/%s/*" % (year,month))
+    program.addopt("param", "mincount="+mincount)
+    program.addopt("file", "excludes.txt")
 
 if __name__ == "__main__":
     import dumbo
-    dumbo.main(runner,starter)
+    dumbo.main(runner, starter)
 
 p. to the example above, it can be started as follows:
 
