@@ -8,6 +8,7 @@ h1. Documentation
 * [[Example programs]]
 * [[Running programs]]
 * [[Configuration files]]
+* "Running on Amazon EMR":http://dumbotics.com/2009/12/23/dumbo-on-amazon-emr
 * [[Mailing lists]]
 
 h1. Development
