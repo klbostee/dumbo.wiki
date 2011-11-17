@@ -7,6 +7,7 @@ This short tutorial quickly guides you through the most important aspects of Dum
 # "Programs and starters":#programs_and_starters
 # "Input formats":#input_formats
 # "Eggs and jars":#eggs_and_jars
+# "Further reading":#further_reading
 
 <a name=prerequisites></a>
 
@@ -210,6 +211,8 @@ p. Another possible value for the <i>-inputformat</i> option is <i>code</i>. Thi
 h2. Eggs and jars
 
 p. Python modules contained in "eggs":http://peak.telecommunity.com/DevCenter/PythonEggs can be used in Dumbo programs by adding <i>-libegg &lt;path_to_egg&gt;</i> options. Similarly, jars can used by adding <i>-libjar &lt;path_to_jar&gt;</i> options. A common use case for this is when the input consists of sequence files that contain custom Hadoop records. In order to be able to read such input, the classes for the records need to be put on the classpath, and adding a <i>-libjar</i> for the jar(s) that contain(s) these classes is a possible way of doing this.
+
+<a name=further_reading></a>
 
 h2. Further reading
 
