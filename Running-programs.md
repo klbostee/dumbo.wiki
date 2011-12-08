@@ -39,6 +39,7 @@ $ dumbo cat <DFS output path> -hadoop <path to local hadoop> | more
 Other useful options are (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
 
 * -inputformat &lt;name of inputformat (class)&gt; <i>("auto" by default)</i>
+* -outputformat &lt;name of outputformat (class)&gt; <i>("sequencefile" by default)</i>
 * -input &lt;additional DFS input path&gt;
 * -python &lt;python command to use on nodes&gt; <i>("python" by default)</i>
 * -name &lt;job name&gt; <i>("program.py" by default)</i>
