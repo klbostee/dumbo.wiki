@@ -222,4 +222,5 @@ h2. Further reading
 * "The @opt decorator":http://dumbotics.com/2009/05/13/the-opt-decorator/
 * "Integration with Java code":http://dumbotics.com/2009/06/16/integration-with-java-code/
 * "Consuming Dumbo output with Pig":http://dumbotics.com/2010/02/05/consuming-dumbo-output-with-pig/
+* "Job dependencies as DAGs (directed acyclic graphs)":https://github.com/klbostee/dumbo/issues/18#issuecomment-603029
 * Other posts on "Dumbotics":http://dumbotics.com
