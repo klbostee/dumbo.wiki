@@ -25,6 +25,7 @@ Other useful options for local runs are:
 * -addpath yes <i>(replace each input key by a tuple consisting of the path of the corresponding input file and the original key)</i>
 * -fake yes <i>(fake run, only prints the underlying shell commands but does not actually execute them)</i>
 * -memlimit &lt;number of bytes&gt; <i>(set an upper limit on the amount of memory that can be used)</i>
+* -overwrite yes <i>(remove output path before running the job)</i>
 
 h2. Distributed on Hadoop 
 
@@ -57,5 +58,6 @@ Other useful options are (see also the  Hadoop streaming "page":http://hadoop.ap
 * -addpath yes <i>(replace each input key by a tuple consisting of the path of the corresponding input file and the original key)</i>
 * -fake yes <i>(fake run, only prints the underlying shell commands but does not actually execute them)</i>
 * -memlimit &lt;number of bytes&gt; <i>(set an upper limit on the amount of memory that can be used)</i>
+* -overwrite yes <i>(remove output path before running the job)</i>
 * -preoutputs yes <i>(don't delete intermediate output results - can be useful for debugging when running multiple map/red iterations)</i>
 * -queue &lt;name of queue to run in&gt;
