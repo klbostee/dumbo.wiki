@@ -56,6 +56,7 @@ Other useful options are (see also the  Hadoop streaming "page":http://hadoop.ap
 * -pypath &lt;colon-delimited list of paths&gt; <i>(these paths are appended to the PYTHONPATH environment variable and are included in sys.path)</i>
 * -hadoopconf &lt;property name&gt;=&lt;value&gt;
 * -addpath yes <i>(replace each input key by a tuple consisting of the path of the corresponding input file and the original key)</i>
+* -getpath yes <i>(writes multiple output files into &lt;outputdir&gt;/&lt;path&gt; during the final reduce phase, as long as the output key is a (&lt;path&gt;, &lt;key&gt;) tuple; requires "feathers":https://github.com/klbostee/feathers)
 * -fake yes <i>(fake run, only prints the underlying shell commands but does not actually execute them)</i>
 * -memlimit &lt;number of bytes&gt; <i>(set an upper limit on the amount of memory that can be used)</i>
 * -overwrite yes <i>(remove output path before running the job)</i>
