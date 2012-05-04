@@ -42,3 +42,5 @@ parse: /usr/local/dumbo/eggs/parse-0.1-py2.5.egg
 customfile: com.mycompany.hadoop.mapred.CustomFileInputFormat
 
 p. As illustrated by this example, the problem of multiple settings requiring the same key can be avoided by appending <i>_&lt;index&gt;</i> to the keys.
+
+Why you keep this open fro edits???!!!
