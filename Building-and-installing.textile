@@ -19,12 +19,12 @@ h3. Installing Dumbo
 <p>
 On the machine from which you want to run your Dumbo programs, do:
 <pre><code>$ wget -O ez_setup.py http://bit.ly/ezsetup
-$ python ez_setup.py dumbo
+$ python ez_setup.py -z dumbo
 </code></pre>Alternatively, you can also install Dumbo in a "virtual Python environment":http://dumbotics.com/2009/05/24/virtual-pythonenvironments/:
 <pre><code>$ wget -O virtualenv.py http://bit.ly/virtualenv
 $ python virtualenv.py env
-$ env/bin/easy_install dumbo
-</code></pre>
+$ env/bin/easy_install -z dumbo
+</code></pre>The <code>-z</code> option is important since Dumbo only works when it's installed as a zipped egg.
 </p>
 
 h2. Old Dumbo Version (<= 0.20)
