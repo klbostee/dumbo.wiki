@@ -52,3 +52,12 @@ You can also install Dumbo as a Python module on your system:
 $ sudo ant install_pymod
 </code></pre>This additional installation step is not required, but we do recommend it because it allows you to run programs locally using UNIX pipes, which can be very useful for debugging. The <i>dumbo</i> command that gets added to <i>/usr/bin</i> by this optional installation step can be used in the same way as <i>$HADOOP_HOME/build/hadoop-*/contrib/dumbo/bin/dumbo</i>. The only difference is that it requires an additional <i>-hadoop &lt;path_to_hadoop_dir&gt;</i> option. Hence, this same command can be used to run programs on different Hadoop clusters, and by omitting the <i>-hadoop</i> option you can run a Dumbo program locally using UNIX pipes.
 </p>
+
+h2. Verify installation
+<p>To verify that the installation was successful, invoke python and try to import dumbo:</p>
+<pre><code>python
+>>> import dumbo
+>>>
+</code></pre>
+<p>If you get an error, then the installation was not successful.  The first thing to check is if dumbo was
+installed someplace in your PYTHONPATH.</P>
