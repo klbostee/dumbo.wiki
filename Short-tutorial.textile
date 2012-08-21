@@ -13,7 +13,7 @@ This short tutorial quickly guides you through the most important aspects of Dum
 
 h2. Prerequisites
 
-p. In the remainder of this tutorial, it is assumed that you successfully completed all installation steps described in [[Building and installing]]. This tutorial also requires you to already be (a bit) familiar with "MapReduce":http://en.wikipedia.org/wiki/MapReduce, since the goal is to explain Dumbo, not MapReduce. 
+p. In the remainder of this tutorial, it is assumed that you successfully completed all installation steps described in [[Building and installing]] for a recent Dumbo version. This tutorial also requires you to already be (a bit) familiar with "MapReduce":http://en.wikipedia.org/wiki/MapReduce, since the goal is to explain Dumbo, not MapReduce. 
 
 <a name=simple_example_counting_ips></a>
 
@@ -46,6 +46,8 @@ bc.. $ dumbo start ipcount.py -hadoop /usr/local/hadoop -input weblogs/2008/12/*
 $ dumbo cat ipcounts/part* -hadoop /usr/local/hadoop | sort -k2,2nr | head -n 5 
 
 p. When your Hadoop cluster is large enough, this will still work if your website gets millions of page views every day, whereas the corresponding UNIX command would probably not be able to get the job done when the log files are this big.
+
+p. Note that the path given via the <i>-hadoop</i> option is where Dumbo will look for both the <i>hadoop</i> command (in the <i>bin/</i> subdirectory) and the Hadoop Streaming jar. Since these might not always be in the same directory, you can also specify additional Hadoop jar search paths via the <i>-hadooplib</i> option. In case of "CDH4":http://www.cloudera.com/blog/2012/06/cdh4-and-cloudera-enterprise-4-0-now-available/, for instance, you'll typically want to use the <i>hadoop</i> command from <i>/usr/bin/</i> and the Hadoop Streaming jar from <i>/usr/lib/hadoop-0.20-mapreduce/</i>, which can easily be achieved by specifying <i>-hadoop /usr</i> and <i>-hadooplib /usr/lib/hadoop-0.20-mapreduce</i>.
 
 <a name=mapper_and_reducer_classes></a>
 
