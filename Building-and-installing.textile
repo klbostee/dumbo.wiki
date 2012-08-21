@@ -1,21 +1,3 @@
-h2. Recent Dumbo Version (> 0.20)
-
-h3. Patching Hadoop
-
-<p>
-If you use an earlier version of Hadoop than 0.21 (which hasn't been released yet as of this writing), you first have to apply a few patches to Hadoop. More precisely, you then have to download the patches for "HADOOP-1722":http://issues.apache.org/jira/browse/HADOOP-1722, "HADOOP-5450":http://issues.apache.org/jira/browse/HADOOP-5450, and "MAPREDUCE-764":http://issues.apache.org/jira/browse/MAPREDUCE-764 and rebuild Hadoop after applying these patches (the order in which you apply the patches is important!):
-<pre><code>$ cd /path/to/hadoop
-$ patch -p0 < /path/to/HADOOP-1722.patch
-$ patch -p0 < /path/to/HADOOP-5450.patch
-$ patch -p0 < /path/to/MAPREDUCE-764.patch
-$ ant package
-</code></pre>If you want to use Dumbo's convenient "joining abstraction":http://dumbotics.com/2009/05/15/hiding-join-keys/, you need to apply "HADOOP-5528":https://issues.apache.org/jira/browse/HADOOP-5528 as well.
-</p>
-
-<p>Alternatively you can use <a href="http://www.cloudera.com/hadoop/">Cloudera's Hadoop distribution</a>, which supports Dumbo out of the box from version 2 (CDH2) onwards.</p>
-
-h3. Installing Dumbo
-
 <p>
 On the machine from which you want to run your Dumbo programs, do:
 <pre><code>$ wget -O ez_setup.py http://bit.ly/ezsetup
@@ -27,7 +9,27 @@ $ env/bin/easy_install -z dumbo
 </code></pre>The <code>-z</code> option is important since Dumbo only works when it's installed as a zipped egg.
 </p>
 
-h2. Old Dumbo Version (<= 0.20)
+<p>Once you have completed the steps above, you can move on to [[Running programs]]. The recommended Hadoop distribution to run your Dumbo programs on is <a href="http://www.cloudera.com/hadoop/">Cloudera's Hadoop distribution</a>, which supports Dumbo out of the box from version 2 (CDH2) onwards.</p>
+
+h2. Old Hadoop Versions
+
+<p>
+If you use an old version of Hadoop then you'll first have to apply a few patches. More precisely, you then have to download the patches for "HADOOP-1722":http://issues.apache.org/jira/browse/HADOOP-1722, "HADOOP-5450":http://issues.apache.org/jira/browse/HADOOP-5450, and "MAPREDUCE-764":http://issues.apache.org/jira/browse/MAPREDUCE-764 and rebuild Hadoop after applying these patches (the order in which you apply the patches is important!):
+<pre><code>$ cd /path/to/hadoop
+$ patch -p0 < /path/to/HADOOP-1722.patch
+$ patch -p0 < /path/to/HADOOP-5450.patch
+$ patch -p0 < /path/to/MAPREDUCE-764.patch
+$ ant package
+</code></pre>If you want to use Dumbo's convenient "joining abstraction":http://dumbotics.com/2009/05/15/hiding-join-keys/, you need to apply "HADOOP-5528":https://issues.apache.org/jira/browse/HADOOP-5528 as well.
+</p>
+
+
+
+
+
+h2. Old Dumbo Versions
+
+Dumbo 0.21 has been around for quite a while now and can be considered very stable, but if you still want to use 0.20 or lower for some reason then you'll have to follow these instructions instead.
 
 h3. As part of Hadoop <i>(mandatory)</i>
 
@@ -52,12 +54,3 @@ You can also install Dumbo as a Python module on your system:
 $ sudo ant install_pymod
 </code></pre>This additional installation step is not required, but we do recommend it because it allows you to run programs locally using UNIX pipes, which can be very useful for debugging. The <i>dumbo</i> command that gets added to <i>/usr/bin</i> by this optional installation step can be used in the same way as <i>$HADOOP_HOME/build/hadoop-*/contrib/dumbo/bin/dumbo</i>. The only difference is that it requires an additional <i>-hadoop &lt;path_to_hadoop_dir&gt;</i> option. Hence, this same command can be used to run programs on different Hadoop clusters, and by omitting the <i>-hadoop</i> option you can run a Dumbo program locally using UNIX pipes.
 </p>
-
-h2. Verify installation
-<p>To verify that the installation was successful, invoke python and try to import dumbo:</p>
-<pre><code>python
->>> import dumbo
->>>
-</code></pre>
-<p>If you get an error, then the installation was not successful.  The first thing to check is if dumbo was
-installed someplace in your PYTHONPATH.</P>
