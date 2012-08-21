@@ -37,6 +37,8 @@ $ dumbo cat <DFS output path> -hadoop <path to local hadoop> | more
 </code></pre>
 </p>
 
+The path given via the <i>-hadoop</i> option is where Dumbo will look for both the <i>hadoop</i> command (in the <i>bin/</i> subdirectory) and the Hadoop Streaming jar. Since these might not always be in the same directory, you can also specify additional Hadoop jar search paths via the <i>-hadooplib</i> option. In case of "CDH4":http://www.cloudera.com/blog/2012/06/cdh4-and-cloudera-enterprise-4-0-now-available/, for instance, you'll typically want to use the <i>hadoop</i> command from <i>/usr/bin/</i> and the Hadoop Streaming jar from <i>/usr/lib/hadoop-0.20-mapreduce/</i>, which can easily be achieved by specifying <i>-hadoop /usr</i> and <i>-hadooplib /usr/lib/hadoop-0.20-mapreduce</i>.
+
 Other useful options are (see also the  Hadoop streaming "page":http://hadoop.apache.org/core/docs/r0.15.2/streaming.html and "wiki":http://wiki.apache.org/hadoop/HadoopStreaming):
 
 * -inputformat &lt;name of inputformat (class)&gt; <i>("auto" by default)</i>
