@@ -53,7 +53,7 @@ p. Note that the path given via the <i>-hadoop</i> option is where Dumbo will lo
 
 h2. Mapper and reducer classes
 
-p. When you generate the list of the 5 most frequently occuring IPs, you might want to exclude certain IPs. Hence, it might be useful to extend the program above such that it reads a file <i>excludes.txt</i> consisting of IPs that need to be ignored:
+p. When you generate the list of the 5 most frequently occurring IPs, you might want to exclude certain IPs. Hence, it might be useful to extend the program above such that it reads a file <i>excludes.txt</i> consisting of IPs that need to be ignored:
 
 bc.. $ head -n 3 excludes.txt
 127.0.0.1
