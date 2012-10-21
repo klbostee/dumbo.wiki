@@ -218,7 +218,7 @@ p. Python modules contained in "eggs":http://peak.telecommunity.com/DevCenter/Py
 
 h2. Further reading
 
-* Chapter 8 of "this":http://users.ugent.be/~klbostee/thesis.pdf dissertation
+* Chapter 8 of "this":http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.156.3869&rep=rep1&type=pdf dissertation
 * "Dumbo on Cloudera's distribution":http://dumbotics.com/2009/05/31/dumbo-on-clouderas-distribution/
 * "Joining abstraction":http://dumbotics.com/2009/05/15/hiding-join-keys/
 * "The @opt decorator":http://dumbotics.com/2009/05/13/the-opt-decorator/
