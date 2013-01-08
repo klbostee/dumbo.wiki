@@ -222,6 +222,7 @@ h2. Further reading
 * "Dumbo on Cloudera's distribution":http://dumbotics.com/2009/05/31/dumbo-on-clouderas-distribution/
 * "Joining abstraction":http://dumbotics.com/2009/05/15/hiding-join-keys/
 * "The @opt decorator":http://dumbotics.com/2009/05/13/the-opt-decorator/
+* "Using a cleanup method":https://github.com/klbostee/dumbo/issues/60
 * "Integration with Java code":http://dumbotics.com/2009/06/16/integration-with-java-code/
 * "Consuming Dumbo output with Pig":http://dumbotics.com/2010/02/05/consuming-dumbo-output-with-pig/
 * "Job dependencies as DAGs (directed acyclic graphs)":https://github.com/klbostee/dumbo/issues/18#issuecomment-603029
