@@ -198,7 +198,7 @@ h2. Input formats
 p. So far we have always taken text files as input, but Dumbo can deal with other file formats too. The <i>-inputformat</i> option allows you to specify the format of the input files. Possible values are:
 
 * <i>text</i>: text files
-* <i>sequencefile</i>: "sequence files":http://hadoop.apache.org/core/docs/r0.18.2/api/org/apache/hadoop/io/SequenceFile.html
+* <i>sequencefile</i>: "sequence files":http://hadoop.apache.org/docs/r1.0.4/api/org/apache/hadoop/io/SequenceFile.html
 * <i>auto</i>: decide between <i>text</i> and <i>sequencefile</i> based on the file header (this is the default value)
 * <i>&lt;name_of_java_class&gt;</i>: use a custom "InputFormat":http://hadoop.apache.org/common/docs/current/api/org/apache/hadoop/mapred/InputFormat.html (this is rarely needed)
 
