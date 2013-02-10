@@ -105,7 +105,7 @@ bc.. class DailyMapper:
         if not ip in self.excludes:
             yield (ip, date), 1
 
-def FilterMapper:
+class FilterMapper:
     def __init__(self):
         import os
         self.mincount = int(self.params["mincount"])
