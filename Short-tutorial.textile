@@ -24,8 +24,8 @@ p. Suppose that you want to generate a top five of the IPs that occur most frequ
 bc.. $ cut -d ' ' -f 1 access.log | sort | uniq -c | sort -nr | head -n 5
 
 p. The following Dumbo program <i>ipcount.py</i> provides an alternatives solution:
-
-bc.. def mapper(key, value):
+```python
+def mapper(key, value):
     yield value.split(" ")[0], 1
 
 def reducer(key, values):
@@ -34,7 +34,7 @@ def reducer(key, values):
 if __name__ == "__main__":
     import dumbo
     dumbo.run(mapper, reducer, combiner=reducer)
-
+```
 p. When you run this program by executing the commands
 
 bc.. $ dumbo start ipcount.py -input access.log -output ipcounts
@@ -62,7 +62,8 @@ bc.. $ head -n 3 excludes.txt
 
 p. The following Dumbo program is such an extension of the previous program:
 
-bc.. class Mapper:
+```python
+class Mapper:
     def __init__(self):
         file = open("excludes.txt", "r")
         self.excludes = set(line.strip() for line in file)
@@ -78,6 +79,7 @@ def reducer(key, values):
 if __name__ == "__main__":
     import dumbo
     dumbo.run(Mapper, reducer, combiner=reducer)
+```
 
 p. The main difference between this program and the previous one is that the mapper is a class in this case. Since an instance of this class is created just before the mapping is started, you can use the constructor for initializations like, e.g., reading a file. When running this program, you need to make sure that the file <i>excludes.txt</i> is put in the working directory on each cluster node. This can be done with the <i>-file</i> option:
 
@@ -94,7 +96,8 @@ h2. Jobs and runners
 
 p. Now, suppose that you want to find out for which IPs the daily counts are most often higher than a given number. The following Dumbo program <i>dailycount.py</i> can be used to generate this information:
 
-bc.. class DailyMapper:
+```python
+class DailyMapper:
     def __init__(self):
         file = open("excludes.txt","r")
         self.excludes = set(line.strip() for line in file)
@@ -123,6 +126,7 @@ if __name__ == "__main__":
     job.additer(DailyMapper, reducer, combiner=reducer)
     job.additer(FilterMapper, reducer, combiner=reducer)
     job.run()
+```
 
 p. Running this program can be done as follows:
 
@@ -133,22 +137,25 @@ p. This example program illustrates how parameters can be be passed to Dumbo pro
 
 p. Note that you can also write
 
-bc.. def runner(job):
+```python
+def runner(job):
     job.additer(DailyMapper, reducer, combiner=reducer)
     job.additer(FilterMapper, reducer, combiner=reducer)
 
 if __name__ == "__main__":
     import dumbo
     dumbo.main(runner)
+```
 
 p. instead of
-
-bc.. if __name__ == "__main__":
+```python
+if __name__ == "__main__":
     import dumbo
     job = dumbo.Job()
     job.additer(DailyMapper, reducer, combiner=reducer)
     job.additer(FilterMapper, reducer, combiner=reducer)
     job.run()
+```
 
 p. On its own this might not make much of a difference, but using a runner does have an important advantage, namely, that you can also use a starter then.
 
@@ -158,7 +165,8 @@ h2. Programs and starters
 
 p. Starters are similar to runners, but instead of running a job they start a program. Less abstractly, a starter can simplify the start commands quite a lot. For instance, by adding the code
 
-bc.. def starter(program):
+```python
+def starter(program):
     year = program.delopt("year")
     if not year:
         # an alternative (and probably better) way to
@@ -181,6 +189,7 @@ bc.. def starter(program):
 if __name__ == "__main__":
     import dumbo
     dumbo.main(runner, starter)
+```
 
 p. to the example above, it can be started as follows:
 
