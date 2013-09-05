@@ -6,7 +6,7 @@ $ python ez_setup.py -z dumbo
 <pre><code>$ wget -O virtualenv.py http://bit.ly/virtualenv
 $ python virtualenv.py env
 $ env/bin/easy_install -z dumbo
-</code></pre>The <code>-z</code> option is important since Dumbo only works when it's installed as a zipped egg.
+</code></pre><b>The <code>-z</code> option is important since Dumbo only works when it's installed as a zipped egg.</b>
 </p>
 
 <p>Once you have completed the steps above, you can move on to [[Running programs]]. The recommended Hadoop distribution to run your Dumbo programs on is <a href="http://www.cloudera.com/hadoop/">Cloudera's Hadoop distribution</a>, which supports Dumbo out of the box from version 2 (CDH2) onwards.</p>
