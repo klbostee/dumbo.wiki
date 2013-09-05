@@ -4,9 +4,7 @@ On the machine from which you want to run your Dumbo programs, do:
 $ python ez_setup.py -z dumbo
 </code></pre>or, if you already have <code>easy_install</code> installed, simply:
 <pre><code>$ easy_install -z dumbo
-</code></pre>You can also use pip instead:
-<pre><code>$ pip install --egg dumbo
-</code></pre><b>The <code>-z</code> and <code>--egg</code> options are important since Dumbo only works when it's installed as a self-contained, zipped egg.</b>
+</code></pre><b>The <code>-z</code> option is important since Dumbo only works when it's installed as a self-contained, zipped egg.</b>
 </p>
 
 <p>
